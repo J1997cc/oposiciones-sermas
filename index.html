@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Administrativo SERMAS · Estudio y test</title>
+<meta name="theme-color" content="#0f5c7a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SERMAS C1">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 :root{
   --bg:#f5f7fa; --panel:#ffffff; --txt:#16202c; --suave:#5b6878; --borde:#e1e6ed;
@@ -2988,6 +2996,40 @@ const TABLAS = [
   window.__app = { puntuar, get datos() { return D; }, get test() { return TEST; } };
 })();
 
+</script>
+<style>#pwa-aviso[hidden]{display:none!important}</style>
+<div id="pwa-aviso" role="status" aria-live="polite" hidden style="position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px);padding:.75rem 1rem;border-radius:14px;background:#0f5c7a;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.25);font:500 1rem system-ui,-apple-system,sans-serif">
+  <span>Hay una versión nueva de la app</span>
+  <button type="button" id="pwa-actualizar" style="min-height:44px;padding:.5rem 1rem;border:0;border-radius:10px;background:#fff;color:#0f5c7a;font:600 1rem system-ui,-apple-system,sans-serif;cursor:pointer">Actualizar ahora</button>
+</div>
+<script>
+/* App instalable y sin internet: registra el service worker (sw.js) y avisa cuando hay versión nueva.
+   Solo actúa en la web publicada (https); en el artefacto de Claude no hace nada. */
+(function () {
+  if (!("serviceWorker" in navigator) || (location.protocol !== "https:" && location.hostname !== "localhost")) return;
+  var aviso = document.getElementById("pwa-aviso"), boton = document.getElementById("pwa-actualizar");
+  var recargando = false, hayControl = !!navigator.serviceWorker.controller;
+  function mostrar(sw) {
+    aviso.hidden = false;
+    boton.onclick = function () { boton.disabled = true; sw.postMessage("SKIP_WAITING"); };
+  }
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (!hayControl) { hayControl = true; return; }
+    if (recargando) return; recargando = true; location.reload();
+  });
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").then(function (reg) {
+      if (reg.waiting && navigator.serviceWorker.controller) mostrar(reg.waiting);
+      reg.addEventListener("updatefound", function () {
+        var nuevo = reg.installing; if (!nuevo) return;
+        nuevo.addEventListener("statechange", function () {
+          if (nuevo.state === "installed" && navigator.serviceWorker.controller) mostrar(nuevo);
+        });
+      });
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) reg.update().catch(function () {}); });
+    }).catch(function () {});
+  });
+})();
 </script>
 </body>
 </html>

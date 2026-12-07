@@ -4,7 +4,7 @@ App de estudio para la oposición de **Grupo Administrativo de la Función Admin
 
 - Se instala en tablet, móvil u ordenador y **funciona sin internet**.
 - Se adapta al **girar la pantalla**: en horizontal muestra dos columnas.
-- El progreso se guarda **en cada dispositivo**. Para pasarlo a otro, usa «Guardar copia» y «Recuperar copia» (al pie de la app).
+- El progreso se guarda **en cada dispositivo** (no se sincroniza entre tablet y móvil).
 
 > Herramienta de estudio no oficial. Comprueba siempre los datos en el BOE, el BOCM y la web de la convocatoria.
 
@@ -35,9 +35,9 @@ La primera vez se abre con internet; a partir de ahí funciona sin conexión.
 
 ## Actualizar la app
 
-Cuando haya una versión nueva (por ejemplo, el temario oficial 2026):
-
-1. En el repositorio, **Add file → Upload files** y sube los archivos nuevos (`index.html` y `sw.js` como mínimo). GitHub sustituye los antiguos.
-2. **Commit changes**.
+Las actualizaciones las sube Claude directamente a este repositorio (GitHub está conectado).
+Cada versión cambia `VERSION` en `sw.js`; así la tablet detecta el cambio.
 
 Quien tenga la app instalada verá el aviso **«Hay una versión nueva de la app · Actualizar ahora»** la próxima vez que la abra con internet. Su progreso se conserva.
+
+Si algún día subes archivos a mano, cambia también `VERSION` en `sw.js` y avisa a Claude para no pisar los cambios.
