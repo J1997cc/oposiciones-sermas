@@ -4,7 +4,7 @@
    - Con internet, el navegador comprueba si hay una versión nueva de sw.js.
    La versión cambia en cada publicación: así el móvil o la tablet detecta que hay
    contenido nuevo y la app muestra el aviso «Actualizar ahora». */
-const VERSION = "2026-12-10-preguntas-avanzadas";
+const VERSION = "2026-12-10-revision-normativa";
 const CACHE = "sermas-c1-v3-" + VERSION;
 const ARCHIVOS = [
   "./",
