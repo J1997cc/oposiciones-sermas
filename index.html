@@ -355,12 +355,12 @@ footer{max-width:1080px;margin:0 auto;padding:1.5rem 1rem 2.5rem;font-size:.82re
    ============================================================ */
 
 const VERSION_TEMARIO = {
-  id: "2021-provisional",
-  estado: "provisional", // "provisional" | "oficial"
-  etiqueta: "Temario de la convocatoria 2021 (provisional)",
-  detalle: "Estructura basada en el Anexo I de la Resolución de 16 de junio de 2021 (BOCM n.º 149, de 24 de junio de 2021). El temario oficial de 2026 (40 temas: 5 de parte general y 35 de parte específica) se publicará durante el plazo de solicitudes, que termina el 9 de diciembre de 2026. Cuando salga, esta web se actualizará y recibirás un aviso.",
-  actualizado: "2026-12-07",
-  novedad: { id: "tanda-04b-ue", titulo: "Nuevo: 100 preguntas más del Tema 4", texto: "Unión Europea: historia y tratados, ciudadanía, presupuesto, funcionamiento interno del Parlamento, el Consejo y la Comisión, recursos ante el TJUE, subsidiariedad, competencias y la UE en España. Ya tienes 200 preguntas del Tema 4." } // { id, titulo, texto } — se muestra como aviso destacado una vez por versión
+  id: "2026-oficial",
+  estado: "oficial", // "provisional" | "oficial"
+  etiqueta: "Temario oficial de la convocatoria 2026",
+  detalle: "Anexo I (turno libre) de la Resolución de 1 de diciembre de 2026, de la Dirección General de Recursos Humanos y Relaciones Laborales del Servicio Madrileño de Salud, por la que se publican los temarios de las pruebas selectivas de Grupo Administrativo de la Función Administrativa (C1). Publicada el 9 de diciembre de 2026 en la web de la convocatoria de la Comunidad de Madrid (comunidad.madrid/salud/pruebas-selectivas-grupo-administrativo-funcion-administrativa-2026). 40 temas: 5 de parte general y 35 de parte específica. Las referencias a normas se entienden hechas a la normativa vigente el día del examen.",
+  actualizado: "2026-12-10",
+  novedad: { titulo: "Temario oficial 2026 incorporado", texto: "Los 40 temas ya son los oficiales (Resolución de 1 de diciembre de 2026). Sale la Unión Europea; entran la Ley 44/2003 de profesiones sanitarias, la Ley 16/2003 de cohesión y calidad del SNS y la estructura directiva del SERMAS (Decreto 246/2023); la igualdad pasa a la parte general y la LOSCAM se une a la Ley General de Sanidad. Tu progreso se conserva." }
 };
 
 const CONVOCATORIA = {
@@ -373,8 +373,8 @@ const CONVOCATORIA = {
 };
 
 const BLOQUES = [
-  { id: "B1", nombre: "Constitución, ordenamiento jurídico y Unión Europea", temas: [1, 4] },
-  { id: "B2", nombre: "Comunidad de Madrid y organización sanitaria", temas: [5, 10] },
+  { id: "B1", nombre: "Parte general: Constitución, ordenamiento jurídico, igualdad y Comunidad de Madrid", temas: [1, 5] },
+  { id: "B2", nombre: "Organización sanitaria y derechos del paciente", temas: [6, 10] },
   { id: "B3", nombre: "Recursos humanos, relaciones laborales y Seguridad Social", temas: [11, 20] },
   { id: "B4", nombre: "Transparencia, procedimiento y administración electrónica", temas: [21, 28] },
   { id: "B5", nombre: "Contratación, presupuesto y control", temas: [29, 35] },
@@ -383,46 +383,46 @@ const BLOQUES = [
 
 /* n: número de tema · t: título · m: materias que cubre */
 const TEMAS = [
-  { n: 1, t: "La Constitución Española de 1978: estructura, principios y derechos y deberes fundamentales", m: ["ce"] },
-  { n: 2, t: "La Constitución: la Corona, las Cortes Generales, el Gobierno, el Poder Judicial, el Tribunal Constitucional y la organización territorial", m: ["ce2"] },
-  { n: 3, t: "Las fuentes del ordenamiento jurídico: la ley, las normas con rango de ley y el reglamento", m: ["fuentes"] },
-  { n: 4, t: "La Unión Europea: instituciones y fuentes del derecho comunitario", m: ["ue"] },
-  { n: 5, t: "El Estatuto de Autonomía de la Comunidad de Madrid", m: ["eacm"] },
-  { n: 6, t: "Ley 1/1983, de Gobierno y Administración de la Comunidad de Madrid", m: ["ley1_83"] },
-  { n: 7, t: "Ley 14/1986, General de Sanidad", m: ["lgs"] },
-  { n: 8, t: "Estructura y organización del Servicio Madrileño de Salud. Ordenación sanitaria de la Comunidad de Madrid", m: ["sermas"] },
-  { n: 9, t: "Ley 41/2002, básica reguladora de la autonomía del paciente y de derechos y obligaciones en materia de información y documentación clínica", m: ["ley41"] },
-  { n: 10, t: "LO 1/2004, de Medidas de Protección Integral contra la Violencia de Género, e igualdad efectiva de mujeres y hombres", m: ["igualdad"] },
-  { n: 11, t: "Recursos humanos I: el Texto Refundido del Estatuto Básico del Empleado Público", m: ["ebep"] },
-  { n: 12, t: "Recursos humanos II: Estatuto Marco del personal estatutario (Ley 55/2003): clasificación, derechos y deberes, adquisición y pérdida de la condición", m: ["em1"] },
-  { n: 13, t: "Recursos humanos III: Estatuto Marco: situaciones, jornada y régimen disciplinario", m: ["em2"] },
-  { n: 14, t: "Recursos humanos IV: retribuciones del personal estatutario. Nóminas", m: ["retrib"] },
-  { n: 15, t: "El contrato de trabajo: modalidades, contenido, suspensión y extinción", m: ["contrato"] },
-  { n: 16, t: "Convenio colectivo único para el personal laboral de la Comunidad de Madrid", m: ["convenio"] },
-  { n: 17, t: "Órganos de representación del personal: Ley 9/1987 y Estatuto Básico", m: ["ley9_87"] },
-  { n: 18, t: "Ley 31/1995, de Prevención de Riesgos Laborales", m: ["prl"] },
-  { n: 19, t: "La Seguridad Social: campo de aplicación, afiliación, altas, bajas y cotización", m: ["ss1"] },
-  { n: 20, t: "La acción protectora de la Seguridad Social: incapacidad temporal, incapacidad permanente y otras prestaciones", m: ["ss2"] },
-  { n: 21, t: "Transparencia y acceso a la información pública: Ley 19/2013 y Ley 10/2019 de la Comunidad de Madrid", m: ["transp"] },
-  { n: 22, t: "Procedimiento administrativo común I (Ley 39/2015): interesados, actos administrativos, eficacia, nulidad y plazos", m: ["lpac1"] },
-  { n: 23, t: "Procedimiento administrativo común II: iniciación, ordenación, instrucción y finalización del procedimiento", m: ["lpac2"] },
-  { n: 24, t: "Procedimiento administrativo común III: revisión de los actos en vía administrativa y recursos administrativos", m: ["lpac3"] },
-  { n: 25, t: "Ley 40/2015, de Régimen Jurídico del Sector Público I: órganos administrativos, competencia, órganos colegiados, abstención y recusación", m: ["lrjsp1"] },
-  { n: 26, t: "Ley 40/2015 II: potestad sancionadora y responsabilidad patrimonial de las Administraciones Públicas", m: ["lrjsp2"] },
-  { n: 27, t: "La administración electrónica: sede electrónica, registros, firma electrónica y archivo", m: ["admelec"] },
-  { n: 28, t: "Protección de datos personales: Reglamento (UE) 2016/679 y LO 3/2018", m: ["lopd"] },
-  { n: 29, t: "Contratación del sector público I (Ley 9/2017): disposiciones generales, tipos de contratos, partes, precio y garantías", m: ["lcsp1"] },
-  { n: 30, t: "Contratación del sector público II: adjudicación, formalización, ejecución y recurso especial", m: ["lcsp2"] },
-  { n: 31, t: "Ley 47/2003, General Presupuestaria: principios, estructura y ciclo presupuestario", m: ["lgp"] },
-  { n: 32, t: "Gestión presupuestaria I: la Hacienda de la Comunidad de Madrid (Ley 5/2025, que sustituye a la Ley 9/1990)", m: ["presup1"] },
-  { n: 33, t: "Gestión presupuestaria II: los créditos y sus modificaciones. Gastos plurianuales y anticipos de caja fija", m: ["presup2"] },
-  { n: 34, t: "El gasto público y los ingresos públicos. El sistema tributario español", m: ["gasto"] },
-  { n: 35, t: "El control interno: la Intervención General de la Comunidad de Madrid (Decreto 62/2026, que sustituye al Decreto 45/1997)", m: ["control"] },
-  { n: 36, t: "Gestión de almacenes, inmovilizado e inventarios", m: ["almacen"] },
-  { n: 37, t: "Servicios generales hospitalarios: hostelería, lencería, limpieza e higiene hospitalaria", m: ["servgen"] },
-  { n: 38, t: "La gestión ambiental en el ámbito sanitario: clasificación, tratamiento y gestión de residuos", m: ["residuos"] },
-  { n: 39, t: "La gestión del mantenimiento: preventivo y correctivo. Normativa técnica", m: ["mant"] },
-  { n: 40, t: "Ofimática: procesador de textos, hoja de cálculo, bases de datos, redes, internet y correo electrónico", m: ["ofimatica"] }
+  { n: 1, t: "La Constitución Española de 1978. Título Preliminar. Los Derechos y deberes fundamentales: Derechos y libertades. Su garantía y suspensión. El derecho a la protección de la salud en la Constitución.", m: ["ce"] },
+  { n: 2, t: "El ordenamiento jurídico y sus fuentes. La Constitución como norma jurídica. Leyes orgánicas y leyes ordinarias. Las disposiciones normativas con rango de Ley. Los tratados internacionales. El reglamento: concepto, naturaleza y clases. La potestad reglamentaria y sus límites. Las relaciones entre la ley y el reglamento. La costumbre. La jurisprudencia.", m: ["fuentes", "ce2"] },
+  { n: 3, t: "Principios del ordenamiento jurídico. Legalidad, jerarquía normativa e igualdad. Políticas de Igualdad, protección y no discriminación en la Comunidad de Madrid. Principios rectores y medidas en el ámbito de la salud previstos en la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres; en la Ley Orgánica 1/2004, de 28 de diciembre, de Medidas de Protección Integral contra la Violencia de Género; en la Ley 5/2005, de 20 de diciembre, integral contra la violencia de género de la Comunidad de Madrid; en el Real Decreto Legislativo 1/2013, de 29 de noviembre, por el que se aprueba el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social; y en la Ley 3/2016, de 22 de julio, de protección, igualdad efectiva y no discriminación de las personas LGTBI de la Comunidad de Madrid.", m: ["igualdad"] },
+  { n: 4, t: "Ley Orgánica 3/1983, de 25 de febrero, de Estatuto de Autonomía de la Comunidad de Madrid. Competencias de la Comunidad de Madrid. Las competencias del Estado, de las Comunidades Autónomas y de las Entidades Locales en materia de Sanidad.", m: ["eacm"] },
+  { n: 5, t: "Ley 1/1983, de 13 de diciembre, del Gobierno y Administración de la Comunidad de Madrid. El Consejo de Gobierno y los Consejeros. Los Decretos Legislativos. La Administración de la Comunidad de Madrid.", m: ["ley1_83"] },
+  { n: 6, t: "Ley 14/1986, de 25 de abril, General de Sanidad: objeto de la ley. El derecho a la protección de la salud. El Sistema de Salud: principios generales. Estructura del Sistema Sanitario Público. Estructura Sanitaria de la Comunidad de Madrid. Ley 12/2001, de 21 de diciembre, de Ordenación Sanitaria de la Comunidad de Madrid: ordenación del sistema. Las actuaciones de la Administración Sanitaria.", m: ["lgs", "sermas"] },
+  { n: 7, t: "Estructura, régimen jurídico y funcionamiento del Servicio Madrileño de Salud. Decreto 246/2023, de 4 de octubre, por el que se establece la estructura directiva del Servicio Madrileño de Salud.", m: ["sermas_dir"] },
+  { n: 8, t: "Ley 41/2002, de 14 de noviembre, básica reguladora de la autonomía del paciente y de derechos y obligaciones en materia de información y documentación clínica: el derecho de información sanitaria, derecho a la intimidad, consentimiento informado e instrucciones previas.", m: ["ley41"] },
+  { n: 9, t: "Ley 44/2003, de 21 de noviembre, de ordenación de las profesiones sanitarias: profesiones sanitarias tituladas y profesionales del área sanitaria de formación profesional. Formación continuada y desarrollo profesional.", m: ["lops"] },
+  { n: 10, t: "Cohesión, calidad y prestaciones del Sistema Nacional de Salud. La Ley 16/2003, de 28 de mayo, de cohesión y calidad del Sistema Nacional de Salud. Prestaciones sanitarias. Cartera común de servicios. Consejo Interterritorial del Sistema Nacional de Salud. Cooperación y coordinación sanitaria. Profesionales. Investigación. Sistemas de información. Calidad.", m: ["cohesion"] },
+  { n: 11, t: "Recursos Humanos I. El personal al servicio de las Administraciones Públicas. Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el Texto Refundido de la Ley del Estatuto Básico del Empleado Público: objeto y ámbito de aplicación; clases de personal al servicio de las Administraciones Públicas. Real Decreto 2271/2004, de 3 de diciembre, por el que se regula el acceso al Empleo Público y la provisión de puestos de trabajo de las personas con discapacidad: reserva de plazas para personas con discapacidad; objeto de la ley.", m: ["ebep"] },
+  { n: 12, t: "Recursos Humanos II. El personal al servicio de las Administraciones Públicas. Ley 55/2003, de 16 de diciembre, del Estatuto Marco del Personal Estatutario de los Servicios de Salud. Normas generales. Clasificación del personal estatutario. Derechos y deberes. Adquisición y pérdida de la condición de personal estatutario fijo. Provisión de plazas, selección y promoción interna. La movilidad del personal.", m: ["em1"] },
+  { n: 13, t: "Recursos Humanos III. El personal al servicio de las Administraciones Públicas. Ley 55/2003, de 16 de diciembre, del Estatuto Marco del Personal Estatutario de los Servicios de Salud. Situaciones administrativas. Régimen disciplinario. Carrera profesional. Jornada de trabajo, permisos y licencias. Incompatibilidades.", m: ["em2"] },
+  { n: 14, t: "Recursos Humanos IV. Las retribuciones del personal estatutario. Conceptos retributivos. La nómina: estructura y normas de elaboración. Devengo y liquidación de derechos económicos.", m: ["retrib"] },
+  { n: 15, t: "El contrato de trabajo. Concepto y naturaleza; forma; contenido y régimen jurídico; modalidades; duración; modificación, suspensión y extinción.", m: ["contrato"] },
+  { n: 16, t: "Convenio colectivo único para el personal laboral: al servicio de la Administración de la Comunidad de Madrid, actualmente correspondiente al período 2025-2028: ámbito de aplicación; clasificación profesional; derechos y condiciones de trabajo; personal laboral de las instituciones sanitarias del Servicio Madrileño de Salud.", m: ["convenio"] },
+  { n: 17, t: "Órganos de representación. Derecho de reunión. Participación. Negociación colectiva y determinación de las condiciones de trabajo. Pactos y acuerdos. Secciones y delegados sindicales. Procedimiento electoral conforme a la normativa vigente.", m: ["ley9_87"] },
+  { n: 18, t: "Ley 31/1995, de 8 de noviembre, de Prevención de Riesgos Laborales: objeto, ámbito de aplicación y definiciones; derechos y obligaciones; consulta y participación de los trabajadores. Real Decreto 39/1997, de 17 de enero, por el que se aprueba el Reglamento de los Servicios de Prevención: disposiciones generales; evaluación de los riesgos y planificación de la actividad preventiva. Organización de la prevención de riesgos laborales en el Servicio Madrileño de Salud.", m: ["prl"] },
+  { n: 19, t: "Régimen General de la Seguridad Social, afiliación de los trabajadores, altas y bajas. Cotización. Acción protectora del régimen general: contingencias protegidas, prestaciones e incompatibilidades.", m: ["ss1"] },
+  { n: 20, t: "Acción protectora del Régimen General. Prestaciones por nacimiento y cuidado de menor. Ejercicio corresponsable del cuidado del lactante. Riesgo durante el embarazo y durante la lactancia natural. Incapacidad temporal. Incapacidad permanente. Jubilación.", m: ["ss2"] },
+  { n: 21, t: "Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno: ámbito subjetivo de aplicación, publicidad activa y derecho de acceso a la información pública; límites al derecho de acceso. Ley 10/2019, de 10 de abril, de Transparencia y de Participación de la Comunidad de Madrid: ámbito de aplicación, definiciones. Derecho de acceso a la información pública. La participación y la colaboración ciudadana en la dirección de los asuntos públicos. Registro de transparencia y código ético.", m: ["transp"] },
+  { n: 22, t: "Procedimiento Administrativo I. Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas. Los interesados en el procedimiento. Los actos administrativos: concepto, clases, elementos, requisitos. Eficacia. Nulidad y anulabilidad. Términos y plazos.", m: ["lpac1"] },
+  { n: 23, t: "Procedimiento Administrativo II. Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas. El procedimiento administrativo común: iniciación, ordenación, instrucción y finalización. Tramitación simplificada. Especialidades de los procedimientos sancionadores y de responsabilidad patrimonial.", m: ["lpac2"] },
+  { n: 24, t: "Procedimiento Administrativo III. Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas. Revisión de los actos en vía administrativa; revisión de oficio; recursos administrativos.", m: ["lpac3"] },
+  { n: 25, t: "Régimen Jurídico del Sector Público I. Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público: disposiciones generales; de los órganos de las Administraciones Públicas (órganos administrativos y órganos colegiados), funcionamiento; abstención y recusación.", m: ["lrjsp1"] },
+  { n: 26, t: "Régimen Jurídico del Sector Público II. Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público: principios de la potestad sancionadora; la responsabilidad patrimonial de las Administraciones Públicas; funcionamiento electrónico del Sector Público; de los Convenios; relaciones electrónicas entre las Administraciones.", m: ["lrjsp2"] },
+  { n: 27, t: "Administración electrónica. Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos. Ámbito de aplicación y principios generales. Derechos y obligaciones de relación electrónica. Sede electrónica. Identificación y firma electrónica. Certificados. Registro, expediente, notificación y archivo electrónicos. Interoperabilidad y relaciones electrónicas entre Administraciones.", m: ["admelec"] },
+  { n: 28, t: "Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales. Objeto y ámbito de aplicación. Principios generales. Derechos de las personas. Delegado de Protección de Datos. Categorías especiales de datos y tratamiento de datos de salud.", m: ["lopd"] },
+  { n: 29, t: "Contratación Pública I. Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público: disposiciones generales de la contratación del sector público. Las partes en el contrato. Preparación de los contratos de las Administraciones Públicas: el expediente de contratación y los pliegos.", m: ["lcsp1"] },
+  { n: 30, t: "Contratación Pública II. Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público. El procedimiento de adjudicación y su formalización. Ejecución, modificación, suspensión y extinción de los contratos, con especial referencia a la resolución.", m: ["lcsp2"] },
+  { n: 31, t: "Ley 47/2003, de 26 de noviembre, General Presupuestaria: principios generales y estructura. El Presupuesto. Concepto y clases. El ciclo presupuestario.", m: ["lgp"] },
+  { n: 32, t: "Gestión Presupuestaria I. Ley 5/2025, de 23 de diciembre, de Hacienda de la Comunidad de Madrid. Régimen de la Hacienda de la Comunidad de Madrid. Los Presupuestos Generales de la Comunidad de Madrid: contenido y estructura. Elaboración, aprobación, ejecución y liquidación.", m: ["presup1"] },
+  { n: 33, t: "Gestión Presupuestaria II. Ley 5/2025, de 23 de diciembre, de Hacienda de la Comunidad de Madrid. Créditos presupuestarios y vinculación. Modificaciones presupuestarias. Gastos plurianuales. Créditos extraordinarios y suplementos de crédito. Generaciones, incorporaciones, transferencias y créditos ampliables. Anticipos de tesorería.", m: ["presup2"] },
+  { n: 34, t: "El Gasto Público. Procedimiento general de ejecución del gasto público: fases del procedimiento. Documentos contables. Anticipos de Caja Fija. Pagos a Justificar. Los ingresos públicos: concepto y clasificación. El Sistema Tributario Español: impuestos, tasas y precios públicos.", m: ["gasto"] },
+  { n: 35, t: "Decreto 62/2026, de 22 de julio, por el que se desarrolla el régimen de control interno ejercido por la Intervención General de la Comunidad de Madrid. Función interventora. Control financiero permanente. Auditoría pública. Ámbito de aplicación, contenido e informes.", m: ["control"] },
+  { n: 36, t: "Gestión de almacenes. Inmovilizado: concepto y clasificación. Inventarios: tipos y realización. Criterios de valoración.", m: ["almacen"] },
+  { n: 37, t: "Servicios generales en el hospital. Gestión hostelera. Procesos en alimentación. Cocina, lencería y lavandería, limpieza, higiene hospitalaria y otros servicios hosteleros.", m: ["servgen"] },
+  { n: 38, t: "Gestión ambiental en el ámbito sanitario. Clasificación de residuos y tratamiento. Segregación, manipulación, almacenamiento y gestión.", m: ["residuos"] },
+  { n: 39, t: "Gestión de mantenimiento: concepto, estructura y tipos. Mantenimiento preventivo y mantenimiento correctivo. Las reglamentaciones técnicas.", m: ["mant"] },
+  { n: 40, t: "Herramientas principales de ofimática. Bases de datos. Hojas de cálculo. Presentaciones. Procesadores de texto. Redes de Área Local. Compartición de recursos. Bases de datos documentales. Intranet. Internet. Principales navegadores. Correo electrónico: concepto. Cifrado de mensajes.", m: ["ofimatica"] }
 ];
 
 /* ============================================================
@@ -582,7 +582,8 @@ const RESUMENES = {
       { t: "Normas clave", p: [
         "**LO 1/2004, de 28 de diciembre**, de Medidas de Protección Integral contra la Violencia de Género.",
         "**LO 3/2007, de 22 de marzo**, para la igualdad efectiva de mujeres y hombres. **Composición equilibrada**: las personas de cada sexo no superan el **60%** ni son menos del **40%**.",
-        "Comunidad de Madrid: **Ley 5/2005**, integral contra la violencia de género, y **Ley 3/2016, de 22 de julio**, de protección, igualdad efectiva y no discriminación de las personas LGTBI de la Comunidad de Madrid (título dado por la Ley 18/2023; antes se llamaba «de Protección Integral contra la LGTBIfobia»)."
+        "Comunidad de Madrid: **Ley 5/2005**, integral contra la violencia de género, y **Ley 3/2016, de 22 de julio**, de protección, igualdad efectiva y no discriminación de las personas LGTBI de la Comunidad de Madrid (título dado por la Ley 18/2023; antes se llamaba «de Protección Integral contra la LGTBIfobia»).",
+        "Discapacidad: **Real Decreto Legislativo 1/2013, de 29 de noviembre**, Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social."
       ]}
     ],
     clave: ["Violencia de género: LO 1/2004", "Igualdad: LO 3/2007", "Composición equilibrada: 40-60%"]
@@ -2541,7 +2542,7 @@ const TABLAS = [
     ]
   },
   {
-    id: "sanidad", titulo: "Sanidad, pacientes, datos y Seguridad Social", norma: "Leyes 14/1986, 41/2002, 19/2013, LO 3/2018 y LGSS", m: ["lgs", "ley41", "lopd", "transp", "ss1", "ss2"],
+    id: "sanidad", titulo: "Sanidad, pacientes, datos y Seguridad Social", norma: "Leyes 14/1986, 41/2002, 19/2013, LO 3/2018 y LGSS", m: ["lgs", "cohesion", "ley41", "lopd", "transp", "ss1", "ss2"],
     consejo: "Edades: 16 años para decidir sobre tu salud y 14 años para consentir sobre tus datos.",
     filas: [
       ["Sanidad y pacientes"],
@@ -2587,12 +2588,15 @@ const TABLAS = [
       ["Ley 31/1995, 8 nov", "Prevención de Riesgos Laborales", ""],
       ["Ley 12/2001, 21 dic", "Ordenación Sanitaria de la Comunidad de Madrid (LOSCAM)", ""],
       ["Ley 41/2002, 14 nov", "Autonomía del paciente", ""],
+      ["Ley 16/2003, 28 may", "Cohesión y calidad del Sistema Nacional de Salud", ""],
+      ["Ley 44/2003, 21 nov", "Ordenación de las profesiones sanitarias", ""],
       ["Ley 47/2003, 26 nov", "General Presupuestaria", ""],
       ["Ley 55/2003, 16 dic", "Estatuto Marco del personal estatutario", ""],
       ["LO 1/2004, 28 dic", "Protección integral contra la violencia de género", ""],
       ["Ley 5/2005, 20 dic", "Integral contra la violencia de género de la Comunidad de Madrid", ""],
       ["LO 3/2007, 22 mar", "Igualdad efectiva de mujeres y hombres", ""],
       ["Ley 6/2009, 16 nov", "Libertad de elección en la sanidad de Madrid", ""],
+      ["RDL 1/2013, 29 nov", "Texto Refundido de la Ley General de derechos de las personas con discapacidad", ""],
       ["Ley 19/2013, 9 dic", "Transparencia, acceso a la información y buen gobierno", ""],
       ["Ley 39/2015, 1 oct", "Procedimiento Administrativo Común", ""],
       ["Ley 40/2015, 1 oct", "Régimen Jurídico del Sector Público", ""],
@@ -2603,7 +2607,10 @@ const TABLAS = [
       ["Ley 9/2017, 8 nov", "Contratos del Sector Público", ""],
       ["LO 3/2018, 5 dic", "Protección de Datos y garantía de los derechos digitales", ""],
       ["Ley 10/2019, 10 abr", "Transparencia y Participación de la Comunidad de Madrid", ""],
-      ["Ley 5/2025, 23 dic", "Hacienda de la Comunidad de Madrid (sustituye a la Ley 9/1990)", ""]
+      ["RD 203/2021, 30 mar", "Reglamento de actuación y funcionamiento del sector público por medios electrónicos", ""],
+      ["Decreto 246/2023, 4 oct", "Estructura directiva del Servicio Madrileño de Salud", ""],
+      ["Ley 5/2025, 23 dic", "Hacienda de la Comunidad de Madrid (sustituye a la Ley 9/1990)", ""],
+      ["Decreto 62/2026, 22 jul", "Control interno de la Intervención General de la Comunidad de Madrid", ""]
     ]
   }
 ];
@@ -2718,7 +2725,7 @@ const TABLAS = [
     const total = ok + ko + bl;
     return { ok, ko, bl, total, vistas: Object.keys(D.preg).length };
   }
-  const pendientesRepaso = () => Object.entries(D.preg).filter(([id, s]) => Q_BY_ID[id] && (s.last === "ko" || s.last === "bl")).map(([id]) => id);
+  const pendientesRepaso = () => Object.entries(D.preg).filter(([id, s]) => Q_BY_ID[id] && temaDe(Q_BY_ID[id]) && (s.last === "ko" || s.last === "bl")).map(([id]) => id);
 
   // ---------- Pantalla: ancho, giro y altura de cabecera ----------
   const MQ_ANCHO = window.matchMedia("(min-width: 900px)");
