@@ -41,7 +41,7 @@ small{color:var(--suave)}
 .nav a:hover{background:var(--pri-claro);color:var(--pri)}
 .nav a.activo{background:var(--pri);color:#fff}
 main,.avisos{max-width:1080px;margin:0 auto;padding:0 1rem}
-main{padding-bottom:3rem}
+main{padding-bottom:6rem}
 .avisos{padding-top:1rem}
 .version{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:.88rem;padding:.55rem .85rem;border-radius:10px;border:1px solid var(--borde);background:var(--panel)}
 .version .punto{width:9px;height:9px;border-radius:50%;background:var(--ambar);flex:none}
@@ -127,6 +127,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .clave ul{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:0}
 .clave li{background:var(--panel);border:1px solid var(--borde);border-radius:8px;padding:.25rem .6rem;font-size:.88rem;margin:0}
 .paginar{display:flex;justify-content:space-between;margin-top:1.5rem}
+.paginar.sup-p{margin:.8rem 0 0;gap:.5rem}
+.flotante{position:fixed;left:50%;transform:translateX(-50%);bottom:max(.7rem,env(safe-area-inset-bottom));z-index:40;display:flex;gap:.25rem;padding:.25rem;background:var(--panel);border:1px solid var(--borde);border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.flotante[hidden]{display:none}
+.flotante button{font:inherit;font-weight:600;font-size:.9rem;border:0;background:transparent;color:var(--pri);padding:.5rem .85rem;border-radius:999px;cursor:pointer;min-height:44px}
+.flotante button:hover,.flotante button:focus-visible{background:var(--pri-claro)}
 .opciones-modo{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem;margin-bottom:1.2rem}
 .modo{text-align:left;border:1px solid var(--borde);background:var(--panel);color:var(--txt);border-radius:12px;padding:.8rem .9rem;cursor:pointer;font:inherit}
 .modo small{display:block}
@@ -342,6 +347,11 @@ footer{max-width:1080px;margin:0 auto;padding:1.5rem 1rem 2.5rem;font-size:.82re
 </header>
 <div class="avisos"><div id="aviso-app"></div><div id="aviso-instalar"></div><div id="aviso"></div></div>
 <main id="app"></main>
+<div class="flotante" id="flotante" role="group" aria-label="Navegación" hidden>
+  <button type="button" data-act="atras" aria-label="Volver a la pantalla anterior">← Atrás</button>
+  <button type="button" data-act="arriba" aria-label="Ir arriba del todo">↑</button>
+  <button type="button" data-act="adelante" aria-label="Ir a la pantalla siguiente">Adelante →</button>
+</div>
 <footer>
   <p><span id="guardado">Progreso guardado en este dispositivo</span><span id="copia"></span> · Herramienta de estudio no oficial. Comprueba siempre los datos en el BOCM y en la web de la convocatoria de la Comunidad de Madrid.</p>
 </footer>
@@ -360,7 +370,7 @@ const VERSION_TEMARIO = {
   etiqueta: "Temario oficial de la convocatoria 2026",
   detalle: "Anexo I (turno libre) de la Resolución de 1 de diciembre de 2026, de la Dirección General de Recursos Humanos y Relaciones Laborales del Servicio Madrileño de Salud, por la que se publican los temarios de las pruebas selectivas de Grupo Administrativo de la Función Administrativa (C1). Publicada el 9 de diciembre de 2026 en la web de la convocatoria de la Comunidad de Madrid (comunidad.madrid/salud/pruebas-selectivas-grupo-administrativo-funcion-administrativa-2026). 40 temas: 5 de parte general y 35 de parte específica. Las referencias a normas se entienden hechas a la normativa vigente el día del examen.",
   actualizado: "2026-12-20",
-  novedad: { id: "2026-12-20-correcciones", titulo: "Correcciones revisadas en el BOE (20/12/2026)", texto: "Personal estatutario temporal: desde el RDL 12/2022 todo nombramiento temporal es de interinidad (ya no hay eventual ni sustitución). Legionela: la norma vigente es el RD 487/2022. Órganos de representación: los regula el TREBEP; la Ley 9/1987 está derogada salvo su art. 7. Retribuciones básicas: art. 42 del Estatuto Marco. Aviso: los permisos de duelo y nacimiento del RDL 42/2026 están pendientes de convalidación (votación prevista el 22/12/2026). Tu progreso se conserva." },
+  novedad: { id: "2026-12-20b-navegacion-temas", titulo: "Correcciones revisadas en el BOE (20/12/2026)", texto: "Nuevo: botones «Atrás» y «Adelante» (abajo) y el listado del temario conserva tu posición al volver. Temas 14, 34 y 36-40: resúmenes ampliados, tarjetas y preguntas nuevas. Correcciones: Personal estatutario temporal: desde el RDL 12/2022 todo nombramiento temporal es de interinidad (ya no hay eventual ni sustitución). Legionela: la norma vigente es el RD 487/2022. Órganos de representación: los regula el TREBEP; la Ley 9/1987 está derogada salvo su art. 7. Retribuciones básicas: art. 42 del Estatuto Marco. Aviso: los permisos de duelo y nacimiento del RDL 42/2026 están pendientes de convalidación (votación prevista el 22/12/2026). Tu progreso se conserva." },
   novedadAnterior: { titulo: "Temario oficial 2026 incorporado", texto: "Los 40 temas ya son los oficiales (Resolución de 1 de diciembre de 2026). Sale la Unión Europea; entran la Ley 44/2003 de profesiones sanitarias, la Ley 16/2003 de cohesión y calidad del SNS y la estructura directiva del SERMAS (Decreto 246/2023); la igualdad pasa a la parte general y la LOSCAM se une a la Ley General de Sanidad. Tu progreso se conserva." }
 };
 
@@ -743,14 +753,68 @@ const RESUMENES = {
   },
 
   retrib: {
-    norma: "Ley 55/2003, arts. 41-43",
-    secciones: [
-      { t: "Retribuciones", p: [
-        "**Básicas**: sueldo, trienios y pagas extraordinarias.",
-        "**Complementarias**: complemento de destino, complemento específico, complemento de productividad, complemento de **atención continuada** y complemento de carrera."
-      ]}
+    "norma": "Ley 55/2003, Estatuto Marco, arts. 41-44; EBEP, arts. 21-30; Ley 6/2025 de Presupuestos de la Comunidad de Madrid para 2026",
+    "secciones": [
+      {
+        "t": "Retribuciones: ideas generales",
+        "p": [
+          "Las retribuciones del personal estatutario se dividen en **básicas** y **complementarias** (Ley 55/2003, arts. 41 a 43).",
+          "Las **cuantías de cada año** las fija la ley de presupuestos; para 2026, la **Ley 6/2025** de la Comunidad de Madrid. Solo pueden cobrarse los conceptos que prevé la ley."
+        ]
+      },
+      {
+        "t": "Retribuciones básicas",
+        "p": [
+          "**Sueldo**: cantidad fija según el grupo o subgrupo de clasificación de la categoría.",
+          "**Trienios**: uno por cada 3 años de servicios; la cuantía depende del grupo en que se perfecciona cada trienio.",
+          "**Pagas extraordinarias**: dos al año, preferentemente en junio y diciembre; cada una es, como mínimo, una mensualidad de sueldo y trienios más la catorceava parte del complemento de destino anual (art. 42.1 c)."
+        ]
+      },
+      {
+        "t": "Retribuciones complementarias",
+        "p": [
+          "**Complemento de destino**: nivel del puesto que se ocupa.",
+          "**Complemento específico**: dificultad técnica, dedicación, responsabilidad, incompatibilidad, peligrosidad o penosidad.",
+          "**Complemento de productividad**: rendimiento, interés, iniciativa y cumplimiento de objetivos.",
+          "**Complemento de atención continuada**: atención permanente y continuada a los usuarios (guardias, noches, festivos).",
+          "**Complemento de carrera**: grado de carrera profesional reconocido."
+        ]
+      },
+      {
+        "t": "Personal temporal",
+        "p": [
+          "Cobra todas las retribuciones básicas y complementarias de su nombramiento, **con excepción de los trienios**, según el texto literal del art. 44 de la Ley 55/2003.",
+          "Los tribunales vienen reconociendo los trienios al personal temporal; para el test, ten presente la redacción literal de la ley."
+        ]
+      },
+      {
+        "t": "La nómina: estructura",
+        "p": [
+          "**Encabezado**: datos del organismo pagador (CIF, centro, código de cuenta de cotización), del empleado (nombre, NIF, nº de afiliación, categoría, grupo, antigüedad) y periodo de liquidación.",
+          "**Devengos**: percepciones salariales (sueldo, trienios, complementos, paga extra o su parte) y no salariales (indemnizaciones por razón del servicio, dietas, gastos de locomoción).",
+          "**Deducciones**: cotización del trabajador a la Seguridad Social (contingencias comunes, desempleo, formación profesional y Mecanismo de Equidad Intergeneracional), retención del **IRPF** y otras (anticipos, cuota sindical, embargos).",
+          "**Líquido a percibir** = total devengado − total de deducciones. **Pie**: bases de cotización y base de retención del IRPF.",
+          "El personal estatutario cotiza en el **Régimen General** de la Seguridad Social; los tipos y topes de 2026 están en la **Orden PJC/297/2026**."
+        ]
+      },
+      {
+        "t": "Devengo y liquidación",
+        "p": [
+          "**Devengo**: momento en que nace el derecho a cobrar. Las retribuciones básicas y complementarias se devengan por mensualidades completas, referidas al día 1 del mes; en el mes de alta, cese o cambio de situación se paga por días (*dato por contrastar en la ley de presupuestos vigente*).",
+          "**Pagas extraordinarias**: se devengan el 1 de junio y el 1 de diciembre; con menos de seis meses de servicio en el periodo, se cobran en proporción al tiempo trabajado (*dato por contrastar*).",
+          "**Deducción por jornada no realizada**: la diferencia entre la jornada debida y la realizada se descuenta en proporción, sin carácter de sanción (EBEP, art. 30).",
+          "**Liquidación**: reconocimiento de la obligación, propuesta y pago (ver tema 34). Los derechos económicos prescriben a los 4 años (*dato por contrastar en la Ley 5/2025*)."
+        ]
+      }
     ],
-    clave: ["Básicas: sueldo, trienios, pagas extra", "Atención continuada = complementaria"]
+    "clave": [
+      "Básicas: sueldo, trienios, pagas extra (art. 42)",
+      "Atención continuada = complementaria",
+      "Temporal: sin trienios (art. 44, texto literal)",
+      "Líquido = devengos − deducciones",
+      "Cotizan: Régimen General · Orden PJC/297/2026",
+      "Cuantías 2026: Ley 6/2025 (Madrid)"
+    ]
   },
 
   contrato: {
@@ -1019,14 +1083,61 @@ const RESUMENES = {
   },
 
   gasto: {
-    norma: "Ley 58/2003, General Tributaria, y conceptos de Hacienda Pública",
-    secciones: [
-      { t: "Ingresos públicos", p: [
-        "Los **tributos** se clasifican en **tasas, contribuciones especiales e impuestos**.",
-        "Impuestos **directos** (gravan la renta o el patrimonio: IRPF, Sociedades) e **indirectos** (gravan el consumo: IVA, impuestos especiales)."
-      ]}
+    "norma": "Ley 5/2025, de Hacienda de la Comunidad de Madrid; Ley 58/2003, General Tributaria; Ley 8/1989, de Tasas y Precios Públicos",
+    "secciones": [
+      {
+        "t": "Ideas generales",
+        "p": [
+          "El gasto se ejecuta en **fases sucesivas** y cada una se refleja en un documento contable. En la Comunidad de Madrid el procedimiento lo regula la **Ley 5/2025** de Hacienda.",
+          "Los **tributos** son tres: **impuestos, tasas y contribuciones especiales** (Ley 58/2003, art. 2)."
+        ]
+      },
+      {
+        "t": "Fases del procedimiento de gasto",
+        "p": [
+          "**Autorización (A)**: se aprueba hacer un gasto por una cuantía cierta o aproximada y se reserva crédito. No crea obligaciones con terceros.",
+          "**Disposición o compromiso (D)**: se acuerda el gasto con un tercero concreto y por un importe exacto (p. ej. al adjudicar un contrato). Vincula a la Administración.",
+          "**Reconocimiento de la obligación (O)**: se declara un crédito exigible contra la Hacienda, tras acreditar que se ha hecho la prestación.",
+          "**Propuesta y ordenación del pago (P)**: se expide la orden de pago contra la Tesorería.",
+          "**Pago material**: salida efectiva de fondos; extingue la obligación.",
+          "Antes de la fase A suele expedirse un documento **RC** (retención de crédito). Las fases pueden acumularse en un solo documento (**AD, ADO u OP**) cuando la naturaleza del gasto lo permite."
+        ]
+      },
+      {
+        "t": "Anticipos de caja fija y pagos a justificar",
+        "p": [
+          "**Anticipo de caja fija**: provisión permanente de fondos, **no presupuestaria**, a una caja pagadora, para gastos periódicos o repetitivos (material de oficina, dietas, gastos de poco importe). Se imputa al presupuesto al reponer los fondos, con las cuentas justificativas; la justificación es periódica.",
+          "**Pagos a justificar**: libramiento de fondos **sin los justificantes previos**, cuando los documentos no pueden aportarse antes del pago. Se imputan al presupuesto en el momento de librar los fondos; se justifican en el plazo que fija la norma (en el Estado, 3 meses; *plazo en Madrid por contrastar en la Ley 5/2025*)."
+        ]
+      },
+      {
+        "t": "Ingresos públicos: clasificación",
+        "p": [
+          "**Por su naturaleza**: tributarios (impuestos, tasas, contribuciones especiales) y no tributarios (precios públicos, ingresos patrimoniales, transferencias, operaciones de crédito, multas).",
+          "**Por su regularidad**: ordinarios y extraordinarios.",
+          "**Clasificación económica del presupuesto**: corrientes (capítulos 1 a 5), de capital (6 y 7) y financieros (8 y 9)."
+        ]
+      },
+      {
+        "t": "Impuestos, tasas y precios públicos",
+        "p": [
+          "**Impuesto**: hechos que revelan capacidad económica (renta, consumo, patrimonio); se exige **sin contraprestación**.",
+          "**Tasa**: uso privativo del dominio público, o servicio público de solicitud obligatoria o que no presta el sector privado; hay contraprestación y **es un tributo**.",
+          "**Contribución especial**: beneficio o aumento de valor de bienes por obras o servicios públicos; se paga por el beneficio obtenido.",
+          "**Precio público**: servicio o actividad de solicitud **voluntaria** que también presta el sector privado; **no es un tributo** (Ley 8/1989, art. 24).",
+          "Impuestos **directos** (renta, patrimonio: IRPF, Sociedades) e **indirectos** (consumo: IVA, impuestos especiales). Cedidos total o parcialmente a las comunidades: IRPF (parte), Patrimonio, Sucesiones y Donaciones, Transmisiones Patrimoniales y AJD, entre otros.",
+          "En Madrid, las tasas y precios públicos autonómicos se recogen en el Decreto Legislativo 1/2002."
+        ]
+      }
     ],
-    clave: ["Tributos: tasas, contribuciones especiales, impuestos", "IVA: indirecto · IRPF: directo"]
+    "clave": [
+      "Fases: A → D → O → P → pago",
+      "Documentos mixtos: AD, ADO, OP",
+      "ACF: permanente, no presupuestario, gastos repetitivos",
+      "Pagos a justificar: sin justificantes previos",
+      "Tributos: impuestos, tasas, contribuciones especiales",
+      "Precio público: voluntario, NO es tributo"
+    ]
   },
 
   control: {
@@ -1042,33 +1153,151 @@ const RESUMENES = {
   },
 
   almacen: {
-    norma: "Gestión de almacenes e inventarios",
-    secciones: [
-      { t: "Conceptos", p: [
-        "**FIFO** (primero en entrar, primero en salir): rotación que evita caducidades. **PMP**: precio medio ponderado.",
-        "**Stock de seguridad**: existencias mínimas para cubrir imprevistos. **Punto de pedido**: nivel de existencias en el que hay que lanzar un nuevo pedido.",
-        "**Inventario permanente**: registro continuo de entradas y salidas. **Inventario periódico**: recuento físico en fechas determinadas."
-      ]}
+    "norma": "Gestión de almacenes e inventarios; criterios del Plan General de Contabilidad Pública",
+    "secciones": [
+      {
+        "t": "Ideas generales",
+        "p": [
+          "Un almacén gestiona **existencias**, que se consumen o se transforman. El **inmovilizado** son bienes que permanecen en la organización más de un año. Los dos se controlan mediante inventarios y se valoran con criterios contables."
+        ]
+      },
+      {
+        "t": "Gestión de almacenes",
+        "p": [
+          "**Recepción**: se comprueba la mercancía con el pedido y el albarán (cantidad, calidad, caducidad) y se da de alta.",
+          "**Almacenamiento**: ubicación **fija** (cada artículo tiene su sitio) o **caótica** (va al hueco libre y el sistema registra dónde está).",
+          "**Conservación**: temperatura, humedad y seguridad; en sanidad, cadena de frío y control de lotes y caducidades.",
+          "**Expedición o distribución**: salida a los servicios mediante vale o petición, con registro.",
+          "**FIFO**: sale primero lo que entró primero; es la norma con productos perecederos o con caducidad.",
+          "**Stock de seguridad**: reserva mínima para cubrir retrasos o picos de consumo. **Punto de pedido**: nivel de existencias al que se lanza un nuevo pedido.",
+          "**Clasificación ABC**: A = pocos artículos con mucho valor (control estricto); B = intermedios; C = muchos artículos con poco valor."
+        ]
+      },
+      {
+        "t": "Inmovilizado: concepto y clasificación",
+        "p": [
+          "Bienes y derechos destinados a servir de forma duradera a la actividad, normalmente durante más de un ejercicio.",
+          "**Intangible**: aplicaciones informáticas, licencias, propiedad industrial.",
+          "**Material**: edificios, equipos de electromedicina, mobiliario, vehículos, equipos informáticos.",
+          "**Inversiones inmobiliarias**: inmuebles para obtener rentas, no para la actividad propia.",
+          "**Financiero**: participaciones, créditos y fianzas a largo plazo.",
+          "El inmovilizado material e intangible pierde valor con el uso y el tiempo; esa pérdida se registra mediante la **amortización**."
+        ]
+      },
+      {
+        "t": "Inventarios: tipos y realización",
+        "p": [
+          "**Permanente**: registro continuo de cada entrada y salida; se conoce el saldo en todo momento.",
+          "**Periódico**: recuento físico completo en fecha fija, normalmente al cierre del ejercicio.",
+          "**Rotativo o cíclico**: se cuentan grupos de artículos por turnos a lo largo del año.",
+          "**Extraordinario**: por un hecho puntual (traslado, siniestro, cambio de responsable).",
+          "**Realización**: planificar (fecha, zonas, equipos), recontar físicamente, comparar con el registro, investigar las diferencias y regularizar (roturas, caducidades o errores)."
+        ]
+      },
+      {
+        "t": "Criterios de valoración",
+        "p": [
+          "**Entradas**: precio de adquisición (precio más gastos hasta su puesta en uso) o coste de producción si se fabrican.",
+          "**Salidas de existencias**: **precio medio ponderado (PMP)** o **FIFO**. El método LIFO no se admite en los planes contables vigentes (*por contrastar en el PGCP*).",
+          "**Valor neto realizable**: si es inferior al coste, se registra un **deterioro de valor**.",
+          "**Inmovilizado**: coste inicial, menos amortización acumulada y deterioros."
+        ]
+      }
     ],
-    clave: ["FIFO: primero en entrar, primero en salir", "Punto de pedido", "Stock de seguridad"]
+    "clave": [
+      "FIFO: primero en entrar, primero en salir",
+      "Stock de seguridad / punto de pedido",
+      "ABC: A = pocos artículos y mucho valor",
+      "Inventario permanente / periódico / rotativo / extraordinario",
+      "Salidas: PMP o FIFO · Inmovilizado: más de un ejercicio"
+    ]
   },
 
   ofimatica: {
-    norma: "Ofimática (Microsoft Office en español) y correo electrónico",
-    secciones: [
-      { t: "Atajos de Word en español", p: [
-        "**Ctrl+N** negrita · **Ctrl+K** cursiva · **Ctrl+S** subrayado · **Ctrl+G** guardar · **Ctrl+Z** deshacer · Ctrl+C/Ctrl+V copiar y pegar."
-      ]},
-      { t: "Excel", p: [
-        "Las fórmulas empiezan por **=**. Referencia **absoluta**: **$A$1**; mixta: $A1 o A$1.",
-        "Funciones: SUMA, PROMEDIO, CONTAR, **CONTAR.SI** (cuenta las celdas que cumplen un criterio), SI, BUSCARV."
-      ]},
-      { t: "Correo y seguridad", p: [
-        "**CC**: copia visible. **CCO**: copia oculta; los demás destinatarios no ven a quien la recibe.",
-        "**Phishing**: suplantación de identidad para obtener datos personales o contraseñas."
-      ]}
+    "norma": "Ofimática (Microsoft Office / LibreOffice), redes, internet y correo electrónico (tema práctico, sin norma)",
+    "secciones": [
+      {
+        "t": "Herramientas de ofimática",
+        "p": [
+          "**Procesador de textos**: Word / Writer (.docx / .odt). **Hoja de cálculo**: Excel / Calc (.xlsx / .ods). **Base de datos**: Access / Base (.accdb / .odb). **Presentaciones**: PowerPoint / Impress (.pptx / .odp)."
+        ]
+      },
+      {
+        "t": "Procesador de textos",
+        "p": [
+          "**Estilos**: formatos con nombre (Título 1, Normal) que permiten generar la **tabla de contenido** automática.",
+          "**Secciones**: partes con su propia orientación, márgenes o encabezado. **Combinar correspondencia**: une un modelo con una lista de datos (cartas, etiquetas). **Control de cambios y comentarios**: revisión entre varias personas.",
+          "Atajos de Word en español: **Ctrl+N** negrita · **Ctrl+K** cursiva · **Ctrl+S** subrayado · **Ctrl+G** guardar · Ctrl+Z deshacer · Ctrl+C / Ctrl+V copiar y pegar."
+        ]
+      },
+      {
+        "t": "Hoja de cálculo",
+        "p": [
+          "**Celda**: cruce de columna (letra) y fila (número), p. ej. B3. **Rango**: A1:C10.",
+          "**Referencias**: relativa (A1, cambia al copiar), **absoluta** ($A$1, no cambia) y mixta ($A1 o A$1).",
+          "Las fórmulas empiezan por **=**. Funciones: SUMA, PROMEDIO, MAX, MIN, CONTAR, **CONTAR.SI**, SI, BUSCARV.",
+          "Otras herramientas: filtros, ordenar, formato condicional, gráficos y **tablas dinámicas** (resumen de datos)."
+        ]
+      },
+      {
+        "t": "Bases de datos",
+        "p": [
+          "**Tabla**: registros (filas) con los mismos campos (columnas). **Clave primaria**: identifica cada registro de forma única; la **clave externa** enlaza con otra tabla.",
+          "**Relaciones**: uno a uno, uno a varios y varios a varios.",
+          "**Objetos de Access**: tablas, **consultas** (preguntas a los datos, en SQL), **formularios** (introducir datos) e **informes** (salida para imprimir)."
+        ]
+      },
+      {
+        "t": "Presentaciones",
+        "p": [
+          "**Patrón de diapositivas**: diseño común. **Transición**: efecto al pasar de una diapositiva a otra. **Animación**: efecto sobre un objeto de la diapositiva.",
+          "**Vistas**: normal, clasificador de diapositivas, presentación y notas del orador."
+        ]
+      },
+      {
+        "t": "Redes de área local y compartición de recursos",
+        "p": [
+          "**Por alcance**: LAN (un edificio), MAN (una ciudad) y WAN (larga distancia; internet es la mayor).",
+          "**Topologías**: bus, anillo, **estrella** (la más usada, con un switch en el centro) y malla.",
+          "**Elementos**: tarjeta de red, cable de par trenzado o fibra óptica, **switch** (conecta equipos de la misma red), **router** (conecta redes distintas) y punto de acceso wifi.",
+          "**Estándares**: Ethernet (IEEE 802.3) y wifi (IEEE 802.11). **Modelos**: cliente-servidor y entre iguales (P2P).",
+          "**Compartir recursos**: carpetas, unidades de red e impresoras compartidas, con permisos de lectura o escritura por usuario o grupo."
+        ]
+      },
+      {
+        "t": "Bases de datos documentales",
+        "p": [
+          "Guardan documentos o sus referencias (texto completo, resumen, autor, fecha). Se consultan con descriptores, palabras clave, tesauros y operadores booleanos: **Y (AND), O (OR) y NO (NOT)**."
+        ]
+      },
+      {
+        "t": "Intranet, internet y navegadores",
+        "p": [
+          "**Internet**: red mundial de redes que usa el protocolo **TCP/IP**. Cada equipo tiene una dirección IP y el **DNS** traduce nombres (www.boe.es) a direcciones IP.",
+          "**Web**: se accede por **HTTP** o **HTTPS** (cifrado); cada página tiene una **URL**.",
+          "**Intranet**: red privada de una organización con las mismas tecnologías que internet, solo para su personal. **Extranet**: acceso a usuarios externos autorizados.",
+          "**Navegadores**: Google Chrome, Microsoft Edge, Mozilla Firefox y Safari. Internet Explorer está retirado."
+        ]
+      },
+      {
+        "t": "Correo electrónico y cifrado",
+        "p": [
+          "**Formato**: usuario@dominio. **Protocolos**: **SMTP** para enviar; **POP3** (descarga y suele borrar del servidor) e **IMAP** (sincroniza y deja copia en el servidor) para recibir.",
+          "**Para** (principales), **CC** (copia visible) y **CCO** (copia oculta: el resto no ve esas direcciones).",
+          "**Cifrado simétrico**: la misma clave cifra y descifra. **Asimétrico**: clave pública para cifrar y privada para descifrar.",
+          "**Firma electrónica**: se firma con la clave privada y se comprueba con la pública; garantiza autoría e integridad. Correo seguro: **S/MIME** (certificados digitales) y **PGP/OpenPGP**.",
+          "**Phishing**: suplantación de identidad para obtener datos personales o contraseñas."
+        ]
+      }
     ],
-    clave: ["Ctrl+N: negrita (Word en español)", "$A$1: referencia absoluta", "CCO: copia oculta"]
+    "clave": [
+      "Referencia absoluta: $A$1",
+      "Ctrl+N negrita · Ctrl+K cursiva · Ctrl+S subrayado (Word en español)",
+      "SMTP envía · POP3 descarga · IMAP sincroniza",
+      "CC visible · CCO oculta",
+      "Switch: misma red · Router: redes distintas",
+      "Asimétrico: pública cifra, privada descifra"
+    ]
   },
 
   ley1_83: {
@@ -1131,64 +1360,173 @@ const RESUMENES = {
   },
 
   residuos: {
-    norma: "Ley 7/2022, de 8 de abril, de residuos y suelos contaminados para una economía circular",
-    secciones: [
-      { t: "Marco general", p: [
-        "Publicada en el **BOE de 9 de abril de 2022**, en vigor desde el **10 de abril de 2022**.",
-        "Establece la **clasificación** de los residuos (art. 6) y la **jerarquía de residuos** (art. 8)."
-      ]},
-      { t: "Residuos sanitarios", p: [
-        "No hay una clasificación única a nivel nacional: cada comunidad tiene su propia normativa.",
-        "Los residuos sanitarios **específicos**, los **químicos** y los **citotóxicos y citostáticos** se consideran **peligrosos** y se gestionan como tales según la Ley 7/2022.",
-        "La clasificación se basa en el **riesgo** para la salud pública y el medio ambiente, no solo en la composición del residuo.",
-        "Los residuos **radiactivos** los gestiona **ENRESA**, a la que la Ley 25/1964, sobre energía nuclear, encomienda este servicio público esencial de titularidad del Estado."
-      ]},
-      { t: "En la Comunidad de Madrid", p: [
-        "**Decreto 83/1999**: regula la producción y la gestión de los **residuos biosanitarios y citotóxicos** en la Comunidad de Madrid."
-      ]}
+    "norma": "Ley 7/2022, de 8 de abril, de residuos y suelos contaminados para una economía circular; Decreto 83/1999 (Comunidad de Madrid)",
+    "secciones": [
+      {
+        "t": "Marco general",
+        "p": [
+          "Publicada en el **BOE de 9 de abril de 2022**, en vigor desde el **10 de abril de 2022**.",
+          "Establece la **clasificación** de los residuos (art. 6) y la **jerarquía de residuos** (art. 8).",
+          "La clave de la gestión es **separarlos en origen**: cada residuo va en su envase desde el momento en que se genera."
+        ]
+      },
+      {
+        "t": "Residuos sanitarios",
+        "p": [
+          "No hay una clasificación única a nivel nacional: cada comunidad tiene su propia normativa.",
+          "Los sanitarios **específicos**, los **químicos** y los **citotóxicos y citostáticos** se consideran **peligrosos** y se gestionan como tales según la Ley 7/2022.",
+          "La clasificación se basa en el **riesgo** para la salud pública y el medio ambiente, no solo en la composición del residuo.",
+          "Los **radiactivos** los gestiona **ENRESA**, a la que la Ley 25/1964, sobre energía nuclear, encomienda este servicio público esencial de titularidad del Estado."
+        ]
+      },
+      {
+        "t": "Clasificación en la Comunidad de Madrid (Decreto 83/1999)",
+        "p": [
+          "**Clase I**: generales o asimilables a urbanos (papel, cartón, restos de comida, envases no contaminados).",
+          "**Clase II**: biosanitarios asimilables a urbanos (gasas o apósitos con poca sangre, material de curas no infeccioso); riesgo solo dentro del centro.",
+          "**Clase III**: **biosanitarios especiales** (pacientes con infecciones transmisibles, cultivos, sangre y hemoderivados, agujas y cortantes, vacunas vivas); riesgo infeccioso dentro y fuera del centro.",
+          "**Clase IV**: cadáveres y restos humanos de entidad (normativa de policía sanitaria mortuoria).",
+          "**Clase V**: químicos (disolventes, reactivos, mercurio, formol).",
+          "**Clase VI**: **citotóxicos** (restos de citostáticos y material en contacto con ellos).",
+          "**Clase VII**: radiactivos (medicina nuclear, radioterapia); los gestiona Enresa.",
+          "*La numeración de las clases IV, V y VII es la habitual en los manuales; contrástala con el texto del decreto.*"
+        ]
+      },
+      {
+        "t": "Gestión intracentro",
+        "p": [
+          "**Segregación** en el punto de generación, sin mezclar clases. Si se mezclan, el conjunto se trata como la clase más peligrosa.",
+          "**Envasado y etiquetado**: envases de un solo uso que no se reabren; los de clase III y VI, rígidos o resistentes, intactos y **sin compactar**. Cortantes y punzantes, en contenedores rígidos específicos.",
+          "**Transporte interno**: carros cerrados, por circuitos y horarios que no se cruzan con los de material limpio ni con pacientes.",
+          "**Almacenamiento**: intermedio en cada unidad y final en el centro, en zonas señalizadas, ventiladas y de acceso restringido; tiene un tiempo máximo (*plazos por contrastar en el decreto*)."
+        ]
+      },
+      {
+        "t": "Gestión extracentro y tratamiento",
+        "p": [
+          "Un **gestor autorizado** recoge los residuos peligrosos (clases III, V y VI), con documentos de control y seguimiento del traslado.",
+          "**Clase III**: esterilización en autoclave y después depósito, o incineración. **Clase VI**: incineración a alta temperatura o neutralización química. **Clases I y II**: circuito de residuos urbanos, con recogida separada de lo reciclable.",
+          "El centro productor debe estar inscrito como **productor** y llevar un registro de los residuos que genera."
+        ]
+      }
     ],
-    clave: ["Ley 7/2022, de 8 de abril", "En vigor: 10/4/2022", "Sanitarios específicos, químicos, citotóxicos = peligrosos", "Radiactivos: ENRESA", "Madrid: Decreto 83/1999"]
+    "clave": [
+      "Ley 7/2022, de 8 de abril · en vigor 10/4/2022",
+      "Madrid: Decreto 83/1999",
+      "Clase III = biosanitarios especiales · VI = citotóxicos",
+      "Sanitarios específicos, químicos y citotóxicos = peligrosos",
+      "Radiactivos: ENRESA",
+      "Mezcla: se trata como la clase más peligrosa"
+    ]
   },
 
   mant: {
-    norma: "Reglamento de Instalaciones Térmicas en los Edificios (RITE, RD 1027/2007) y Reglamento de equipos a presión (RD 809/2021)",
-    secciones: [
-      { t: "Concepto y tipos de mantenimiento", p: [
-        "**Mantenimiento preventivo**: operaciones programadas para evitar averías, según un programa y una periodicidad.",
-        "**Mantenimiento correctivo**: reparación cuando la avería ya se ha producido.",
-        "**Mantenimiento técnico-legal o reglamentario**: el que exigen las normas técnicas (inspecciones, certificados)."
-      ]},
-      { t: "RITE (RD 1027/2007)", p: [
-        "El RITE regula las exigencias de eficiencia energética y seguridad de las instalaciones térmicas de los edificios. Fue modificado por el **RD 238/2013**.",
-        "La **IT 3** trata del mantenimiento y uso: el **programa de mantenimiento preventivo** y sus operaciones están en la **IT 3.3**.",
-        "La instalación debe tener un **manual de uso y mantenimiento**, y el titular debe contratar a una **empresa mantenedora** habilitada."
-      ]},
-      { t: "Equipos a presión", p: [
-        "El reglamento vigente es el **RD 809/2021**; sustituyó al RD 2060/2008.",
-        "Las calderas incluidas en el RITE y en el reglamento de equipos a presión cumplen los dos."
-      ]},
-      { t: "Otras normas técnicas", p: [
-        "**RD 865/2003**: criterios higiénico-sanitarios para prevenir la **legionelosis**.",
-        "La prevención de riesgos y el mantenimiento de instalaciones se completan con sus reglamentos técnicos específicos (eléctricas, contra incendios, gas)."
-      ]}
+    "norma": "RITE (RD 1027/2007), REBT (RD 842/2002), RD 809/2021 (equipos a presión), RD 487/2022 (legionela) y otras reglamentaciones técnicas",
+    "secciones": [
+      {
+        "t": "Concepto y estructura",
+        "p": [
+          "El mantenimiento conserva instalaciones y equipos en condiciones de funcionar con seguridad y al menor coste. En un hospital su objetivo principal es la **disponibilidad**: que nada crítico falle.",
+          "Combina el mantenimiento **preventivo**, que se planifica, con el **correctivo**, que repara averías.",
+          "**Estructura**: jefatura (dependiente de la Dirección de Gestión y Servicios Generales), oficina técnica (planifica, órdenes de trabajo, inventario técnico e historial de equipos), talleres por oficios y medios propios o contratados.",
+          "**GMAO**: programa de Gestión del Mantenimiento Asistido por Ordenador (equipos, órdenes de trabajo, repuestos y costes)."
+        ]
+      },
+      {
+        "t": "Tipos de mantenimiento",
+        "p": [
+          "**Correctivo**: después de la avería (urgente o diferido).",
+          "**Preventivo**: según un plan, por tiempo o por horas de uso, antes de que falle (p. ej. cambiar filtros de climatización cada 3 meses).",
+          "**Predictivo**: según el estado medido del equipo (termografía, análisis de vibraciones).",
+          "**Técnico-legal o reglamentario**: revisiones e inspecciones obligatorias que fija la norma.",
+          "**Conductivo**: durante el uso diario (vigilancia, lecturas, ajustes).",
+          "Indicadores: **MTBF** (tiempo medio entre fallos), **MTTR** (tiempo medio de reparación) y **disponibilidad** (% del tiempo en que el equipo funciona)."
+        ]
+      },
+      {
+        "t": "RITE (RD 1027/2007)",
+        "p": [
+          "Regula las exigencias de eficiencia energética y seguridad de las instalaciones térmicas de los edificios. Fue modificado por el **RD 238/2013**.",
+          "La **IT 3** trata del mantenimiento y uso; el **programa de mantenimiento preventivo** y sus operaciones están en la **IT 3.3**.",
+          "La instalación debe tener un **manual de uso y mantenimiento**, y el titular debe contratar a una **empresa mantenedora** habilitada."
+        ]
+      },
+      {
+        "t": "Reglamentaciones técnicas principales",
+        "p": [
+          "**Baja tensión**: RD 842/2002 (REBT), con sus instrucciones técnicas complementarias (ITC-BT).",
+          "**Climatización, calefacción y ACS**: RD 1027/2007 (RITE).",
+          "**Equipos de trabajo**: RD 1215/1997.",
+          "**Alta tensión y centros de transformación**: RD 337/2014.",
+          "**Protección contra incendios**: RD 513/2017 (RIPCI).",
+          "**Equipos a presión** (calderas, autoclaves): **RD 809/2021**, que sustituyó al RD 2060/2008.",
+          "**Legionela**: **RD 487/2022**, que derogó el RD 865/2003.",
+          "**Electromedicina**: Reglamento (UE) 2017/745 de productos sanitarios (*por contrastar*).",
+          "Todas exigen revisiones periódicas por empresas habilitadas e inspecciones por **organismos de control autorizados (OCA)**."
+        ]
+      }
     ],
-    clave: ["Preventivo: programado / Correctivo: tras la avería", "RITE: RD 1027/2007 (IT 3)", "IT 3.3: programa de mantenimiento preventivo", "Equipos a presión: RD 809/2021", "Legionelosis: RD 865/2003"]
+    "clave": [
+      "Preventivo: programado · Correctivo: tras la avería",
+      "RITE: RD 1027/2007 (IT 3.3 = programa preventivo)",
+      "REBT: RD 842/2002",
+      "Equipos a presión: RD 809/2021",
+      "Legionela: RD 487/2022 (derogó el RD 865/2003)",
+      "MTBF, MTTR y disponibilidad"
+    ]
   },
 
   servgen: {
-    norma: "Servicios generales del hospital (contenido general; sin norma concreta)",
-    secciones: [
-      { t: "Pendiente de contrastar", p: [
-        "Este resumen recoge solo los conceptos generales del tema. **No se ha contrastado con una norma ni con un manual concreto**: úsalo como guía y completa con el temario oficial."
-      ]},
-      { t: "Ideas básicas", p: [
-        "**Gestión hostelera**: alimentación de pacientes y personal, con dietas adaptadas a cada necesidad.",
-        "**Lencería y lavandería**: circuitos separados de ropa **sucia** y **limpia** para evitar contaminación cruzada.",
-        "**Limpieza e higiene hospitalaria**: limpieza y desinfección de las zonas según su nivel de riesgo.",
-        "**Cocina**: procesos de elaboración y control de la cadena alimentaria."
-      ]}
+    "norma": "Servicios generales y hostelería hospitalaria (contenido de referencia; Reglamento (CE) 852/2004 y RD 487/2022 en lo que citan)",
+    "secciones": [
+      {
+        "t": "Ideas generales",
+        "p": [
+          "Los servicios generales **no son asistenciales** pero hacen posible la asistencia: alimentación, lencería y lavandería, limpieza, higiene, seguridad y otros. Regla común: separar siempre **lo limpio de lo sucio**, en circuitos y en el tiempo, para evitar infecciones."
+        ]
+      },
+      {
+        "t": "Alimentación",
+        "p": [
+          "**Planificación**: código de dietas del hospital (basal, blanda, diabética, sin sal, triturada, etc.) y menús por rotación.",
+          "**Compra y recepción**: control de temperatura, etiquetado y trazabilidad de lotes. **Almacenamiento**: en seco, refrigerado o congelado.",
+          "**Elaboración**: cocina central con **línea caliente** (servir a más de 65 °C) o **línea fría** (abatimiento rápido de temperatura y regeneración antes de servir) (*temperaturas por contrastar*).",
+          "**Emplatado y distribución**: bandejas personalizadas por paciente en carros isotermos. Después, retirada y lavado de vajilla y carros.",
+          "Todo el proceso se controla con un sistema **APPCC** (Análisis de Peligros y Puntos de Control Crítico), que exige el **Reglamento (CE) 852/2004**."
+        ]
+      },
+      {
+        "t": "Lencería y lavandería",
+        "p": [
+          "**Circuito**: recogida de ropa sucia, transporte en carros cerrados, clasificación, lavado y desinfección, secado y planchado, revisión y costura, almacén de ropa limpia y reparto a las unidades.",
+          "La ropa sucia **no se sacude ni se cuenta en la planta**. La contaminada va en bolsas identificadas o hidrosolubles.",
+          "Los carros de ropa limpia y de ropa sucia son distintos, o se lavan entre usos."
+        ]
+      },
+      {
+        "t": "Limpieza e higiene hospitalaria",
+        "p": [
+          "**Zonas por riesgo**: alto (quirófanos, UCI, aislamientos, neonatos), medio (plantas de hospitalización, urgencias) y bajo (oficinas, pasillos).",
+          "**Técnicas**: de lo más limpio a lo más sucio y de arriba abajo, siempre **en húmedo** (nunca barrido en seco), con doble cubo y productos autorizados.",
+          "**Limpieza** elimina la suciedad; **desinfección** elimina la mayoría de microorganismos; **esterilización** los elimina todos, incluidas las esporas.",
+          "Otros controles: **DDD** (desinsectación y desratización) y prevención de la **legionela** en el agua y las torres de refrigeración (**RD 487/2022**)."
+        ]
+      },
+      {
+        "t": "Otros servicios hosteleros",
+        "p": [
+          "Seguridad y vigilancia, centralita, transporte interno de pacientes (celadores), mortuorio, cafetería y gestión de residuos (tema 38)."
+        ]
+      }
     ],
-    clave: ["Circuitos: sucia y limpia separados", "Dieta adaptada", "Limpieza según riesgo de la zona", "Pendiente de contrastar"]
+    "clave": [
+      "Limpio y sucio: circuitos separados",
+      "Ropa sucia: no se sacude ni se cuenta en planta",
+      "Limpieza en húmedo, de limpio a sucio y de arriba abajo",
+      "Limpieza < desinfección < esterilización",
+      "APPCC: Reglamento (CE) 852/2004",
+      "Legionela: RD 487/2022"
+    ]
   }
 };
 
@@ -2495,13 +2833,48 @@ const PREGUNTAS_AVANZADAS2_RAW = [["av-001", "igualdad", "Según la LO 3/2007, l
 
 const PREGUNTAS_AVANZADAS3_RAW = [["av2-001", "sermas_dir", "Según el Decreto 246/2023, en la redacción dada por el Decreto 273/2023, la Secretaría General del SERMAS tiene rango de:", ["Dirección General", "Viceconsejería", "Subdirección General", "Gerencia de hospital"], 2, "El Decreto 273/2023, de 27 de diciembre, modificó el Decreto 246/2023: la Secretaría General del SERMAS tiene rango de Subdirección General y depende directamente del Director General del SERMAS.", 3], ["av2-002", "sermas_dir", "La dirección general que gestiona las plantillas y la carrera profesional del SERMAS es la de:", ["Recursos Humanos y Relaciones Laborales", "Gestión Económico-Financiera", "Asistencial", "Infraestructuras Sanitarias"], 0, "Art. 1.3 y competencias: gestiona plantillas, carrera profesional y negociación colectiva.", 3], ["av2-003", "lops", "La formación continuada en ciencias de la salud es, según la Ley 44/2003:", ["Solo un derecho voluntario", "Solo una obligación sin derecho", "A la vez un derecho y una obligación del profesional", "Un requisito exclusivo de los licenciados"], 2, "Art. 33: la formación continuada es un derecho y una obligación de los profesionales.", 3], ["av2-004", "lops", "La Comisión de Formación Continuada la integran:", ["Solo los hospitales públicos", "Las Administraciones del Consejo Interterritorial, con representación de colegios, universidades y sociedades científicas", "Únicamente las universidades", "El Ministerio de Hacienda"], 1, "Art. 34 de la Ley 44/2003.", 3], ["av2-005", "cohesion", "La cartera común suplementaria del SNS se caracteriza por:", ["No incluir farmacia", "Ser totalmente gratuita", "Tener aportación del usuario", "Estar gestionada solo por las CCAA"], 2, "Art. 8 ter: servicios con aportación del usuario, como farmacia ambulatoria.", 3], ["av2-006", "cohesion", "La Comisión Delegada del Consejo Interterritorial está presidida por:", ["La persona titular de la Secretaría de Estado de Sanidad", "El consejero autonómico más antiguo", "El Presidente del Senado", "El Ministro de Sanidad"], 0, "La Comisión Delegada, órgano de segundo nivel del Consejo Interterritorial, la preside la persona titular de la Secretaría de Estado de Sanidad (antes, Secretaría General de Sanidad). El Pleno lo preside el Ministro de Sanidad.", 3], ["av2-007", "em1", "Para adquirir la condición de personal estatutario fijo se necesita:", ["Un aval bancario", "Superar el proceso selectivo, el nombramiento y la toma de posesión", "Un contrato temporal previo", "Solo una entrevista personal"], 1, "Es el proceso que describe la Ley 55/2003 para adquirir la condición de fijo.", 3], ["av2-008", "em1", "La renuncia del personal estatutario fijo debe solicitarse con una antelación mínima de:", ["15 días", "3 meses", "1 mes", "7 días"], 0, "Preaviso mínimo de 15 días, según la Ley 55/2003.", 3], ["av2-009", "transp", "Según la Ley 19/2013 (estatal), las solicitudes de acceso a la información pública se resuelven en:", ["6 meses", "15 días hábiles", "1 mes, ampliable otro mes si la complejidad lo justifica", "3 meses sin ampliación"], 2, "Ley 19/2013: un mes, ampliable otro mes.", 3], ["av2-010", "transp", "Si no se resuelve en plazo una solicitud de acceso a la información pública (Ley 19/2013 y Ley 10/2019 de Madrid), se entiende:", ["Suspendida", "Desestimada", "Estimada", "Archivada sin efectos"], 1, "Silencio negativo: la solicitud se entiende desestimada (art. 20.4 de la Ley 19/2013 y art. 42.3 de la Ley 10/2019).", 3], ["av2-011", "ss1", "La cobertura de la incapacidad temporal se produce por:", ["Solo jubilación anticipada", "Solo enfermedades profesionales", "Enfermedad común o accidente, sea o no de trabajo", "Solo accidentes de trabajo"], 2, "La IT cubre la enfermedad común y el accidente, sea o no de trabajo, además de la enfermedad profesional.", 3], ["av2-012", "ss1", "La Tesorería General de la Seguridad Social se encarga, entre otras funciones, de:", ["Recaudar las cuotas de la Seguridad Social", "Tramitar las oposiciones", "Aprobar los convenios colectivos", "Juzgar los recursos administrativos"], 0, "Recauda las cotizaciones de la Seguridad Social.", 3], ["av2-013", "ss1", "La cotización a la Seguridad Social la pagan:", ["Empresa y trabajador, en las proporciones que fija la ley", "Solo la empresa en todos los casos", "Solo el trabajador", "Solo el Estado"], 0, "La cotización se reparte entre empresa y trabajador según las cuotas legales.", 3], ["av2-014", "ss1", "El alta y la baja en la Seguridad Social afectan a:", ["Solo las vacaciones", "Solo la retribución de los funcionarios", "La afiliación y la cotización del trabajador", "Solo la jubilación"], 2, "El alta y la baja modifican la situación de afiliación y cotización.", 3], ["av2-015", "transp", "Según la Ley 10/2019, de Transparencia y de Participación de la Comunidad de Madrid, el plazo para resolver una solicitud de acceso es:", ["1 mes, ampliable otro mes", "20 días hábiles, ampliables otros 20", "3 meses, sin ampliación", "10 días hábiles, ampliables otros 10"], 1, "Art. 42 de la Ley 10/2019: 20 días hábiles desde la recepción, ampliables otros 20 si el volumen o la complejidad lo justifican. Es más corto que el mes de la Ley 19/2013.", 3]];
 
+// Preguntas de los temas 14, 34 y 36-40 (revisadas contra el texto de la ley, 20/12/2026)
+const PREGUNTAS_TEMAS_RAW = [
+  ["t-rt-01", "retrib", "Según el art. 44 de la Ley 55/2003, el personal estatutario temporal percibe las retribuciones de su nombramiento, con excepción de:", ["Las pagas extraordinarias", "Los trienios", "El complemento de destino", "El complemento específico"], 1, "Art. 44: el personal temporal cobra todas las retribuciones básicas y complementarias de su nombramiento, salvo los trienios (texto literal).", 2],
+  ["t-rt-02", "retrib", "Cada paga extraordinaria del personal estatutario equivale, como mínimo, a:", ["Una mensualidad de sueldo y trienios, más la catorceava parte del complemento de destino anual", "Una mensualidad completa de todas las retribuciones", "La mitad del sueldo anual", "El sueldo base sin trienios"], 0, "Art. 42.1 c) de la Ley 55/2003.", 2],
+  ["t-rt-03", "retrib", "En la nómina, el líquido a percibir resulta de:", ["Sumar devengos y deducciones", "Restar al total devengado el total de deducciones", "Aplicar solo la retención del IRPF al sueldo", "Restar la cotización al complemento de destino"], 1, "Líquido = total devengado − total de deducciones (cotizaciones, IRPF y otras).", 2],
+  ["t-rt-04", "retrib", "¿Cuál de estos conceptos de la nómina es una percepción NO salarial?", ["Sueldo", "Trienios", "Dietas y gastos de locomoción", "Paga extraordinaria"], 2, "Las indemnizaciones por razón del servicio (dietas, locomoción) son percepciones no salariales.", 2],
+  ["t-rt-05", "retrib", "La deducción de haberes por jornada no realizada, según el art. 30 del EBEP:", ["Es una sanción disciplinaria", "No tiene carácter de sanción", "Solo procede en huelga", "Requiere expediente"], 1, "EBEP, art. 30: la diferencia entre la jornada debida y la realizada se descuenta en proporción, sin carácter de sanción.", 2],
+  ["t-ga-01", "gasto", "¿Qué fase del gasto compromete a la Administración con un tercero concreto y por un importe exacto?", ["Autorización (A)", "Disposición o compromiso (D)", "Reconocimiento de la obligación (O)", "Propuesta de pago (P)"], 1, "La fase D acuerda el gasto con un tercero concreto y por un importe exacto (p. ej. al adjudicar un contrato).", 2],
+  ["t-ga-02", "gasto", "¿En qué fase se declara la existencia de un crédito exigible contra la Hacienda, tras acreditar la prestación?", ["Autorización", "Disposición", "Reconocimiento de la obligación", "Pago material"], 2, "Reconocimiento de la obligación (O): se acredita que se ha realizado la prestación.", 2],
+  ["t-ga-03", "gasto", "Los anticipos de caja fija son:", ["Pagos sin justificantes previos para un gasto concreto", "Provisiones permanentes de fondos, no presupuestarias, para gastos periódicos o repetitivos", "Transferencias a otras administraciones", "Créditos extraordinarios"], 1, "Los pagos a justificar son los que se libran sin justificantes previos; el ACF es una provisión permanente, no presupuestaria.", 2],
+  ["t-ga-04", "gasto", "Según la Ley 58/2003, los tributos son:", ["Impuestos, tasas y precios públicos", "Impuestos, tasas y contribuciones especiales", "Tasas, precios públicos y transferencias", "Impuestos y multas"], 1, "Art. 2 de la Ley General Tributaria: impuestos, tasas y contribuciones especiales.", 2],
+  ["t-ga-05", "gasto", "Un servicio de solicitud voluntaria que también presta el sector privado se financia con:", ["Una tasa", "Un precio público", "Una contribución especial", "Un impuesto"], 1, "Precio público: servicio voluntario que presta también el sector privado; no es tributo (Ley 8/1989, art. 24).", 2],
+  ["t-al-01", "almacen", "Con productos perecederos o con caducidad, el criterio de rotación aplicable es:", ["LIFO", "FIFO", "Aleatorio", "Por precio"], 1, "FIFO: sale primero lo que entró primero.", 2],
+  ["t-al-02", "almacen", "En la clasificación ABC de existencias, los artículos A son:", ["Muchos y de poco valor", "Pocos y de mucho valor, con control estricto", "Los de mayor rotación", "Los caducados"], 1, "A = pocos artículos con mucho valor; C = muchos con poco valor.", 2],
+  ["t-al-03", "almacen", "El inventario en el que se cuentan grupos de artículos por turnos a lo largo del año es:", ["Permanente", "Periódico", "Rotativo o cíclico", "Extraordinario"], 2, "Inventario rotativo o cíclico.", 2],
+  ["t-al-04", "almacen", "Si el valor neto realizable de una existencia es inferior a su coste, se registra:", ["Una amortización", "Un deterioro de valor", "Una plusvalía", "Un anticipo"], 1, "Deterioro de valor.", 2],
+  ["t-sg-01", "servgen", "El sistema de control de la cadena alimentaria hospitalaria que exige el Reglamento (CE) 852/2004 es:", ["ISO 9001", "APPCC", "GMAO", "DDD"], 1, "APPCC: Análisis de Peligros y Puntos de Control Crítico.", 2],
+  ["t-sg-02", "servgen", "La esterilización, a diferencia de la desinfección:", ["Elimina solo la suciedad visible", "Elimina todos los microorganismos, incluidas las esporas", "Solo se hace en cocina", "No necesita control"], 1, "Limpieza elimina suciedad; desinfección, la mayoría de microorganismos; esterilización, todos.", 2],
+  ["t-sg-03", "servgen", "La limpieza hospitalaria se realiza:", ["Con barrido en seco", "En húmedo, de lo más limpio a lo más sucio y de arriba abajo", "De lo más sucio a lo más limpio", "Solo con agua sin producto"], 1, "Técnica general: siempre en húmedo, de limpio a sucio y de arriba abajo.", 2],
+  ["t-sg-04", "servgen", "La ropa sucia hospitalaria:", ["Se sacude y cuenta en la planta", "No se sacude ni se cuenta en la planta", "Se mezcla con la limpia en el mismo carro", "Se lava en la unidad"], 1, "La ropa sucia no se sacude ni se cuenta en la planta; circuitos separados.", 2],
+  ["t-rs-01", "residuos", "Según el Decreto 83/1999, los residuos biosanitarios especiales son los de la clase:", ["I", "II", "III", "VI"], 2, "Clase III: biosanitarios especiales; la clase VI son los citotóxicos.", 2],
+  ["t-rs-02", "residuos", "Si se mezclan residuos de distinta clase, el conjunto se trata como:", ["La clase menos peligrosa", "La clase más peligrosa", "Residuo urbano", "Según el volumen"], 1, "Regla general de segregación: el conjunto se trata como la clase más peligrosa.", 2],
+  ["t-rs-03", "residuos", "Los residuos biosanitarios especiales y citotóxicos se envasan en recipientes:", ["Compactables", "Rígidos o resistentes, que no se compactan", "De papel", "Reutilizables sin límite"], 1, "Los envases de clase III y VI deben ser rígidos o resistentes, mantenerse intactos y no compactarse.", 2],
+  ["t-mt-01", "mant", "El mantenimiento que se realiza según el estado medido del equipo (termografía, vibraciones) es:", ["Correctivo", "Preventivo", "Predictivo", "Conductivo"], 2, "Mantenimiento predictivo.", 2],
+  ["t-mt-02", "mant", "La norma de baja tensión (REBT) es el:", ["RD 842/2002", "RD 1027/2007", "RD 337/2014", "RD 513/2017"], 0, "RD 842/2002; el RD 1027/2007 es el RITE.", 2],
+  ["t-mt-03", "mant", "El MTTR es:", ["Tiempo medio entre fallos", "Tiempo medio de reparación", "Disponibilidad del equipo", "Coste medio de mantenimiento"], 1, "MTBF = tiempo medio entre fallos; MTTR = tiempo medio de reparación.", 2],
+  ["t-mt-04", "mant", "La protección contra incendios en establecimientos se regula, en cuanto a instalaciones, por el:", ["RD 513/2017 (RIPCI)", "RD 809/2021", "RD 487/2022", "RD 1215/1997"], 0, "RD 513/2017, Reglamento de instalaciones de protección contra incendios.", 2],
+  ["t-of-01", "ofimatica", "¿Qué dispositivo conecta redes distintas?", ["Switch", "Router", "Hub", "Tarjeta de red"], 1, "El switch conecta equipos de la misma red; el router conecta redes distintas.", 2],
+  ["t-of-02", "ofimatica", "¿Qué protocolo se usa para ENVIAR correo electrónico?", ["IMAP", "POP3", "SMTP", "HTTP"], 2, "SMTP envía; POP3 e IMAP reciben.", 2],
+  ["t-of-03", "ofimatica", "En el cifrado asimétrico, para cifrar un mensaje se usa:", ["La clave privada del emisor", "La clave pública del receptor", "La misma clave que para descifrar", "Ninguna clave"], 1, "Clave pública para cifrar, privada para descifrar.", 2],
+  ["t-of-04", "ofimatica", "En una base de datos, el campo que identifica de forma única cada registro es:", ["La clave externa", "La clave primaria", "El índice", "La consulta"], 1, "Clave primaria.", 2],
+  ["t-of-05", "ofimatica", "La referencia a celda $A$1 es:", ["Relativa", "Absoluta", "Mixta", "Circular"], 1, "Absoluta: no cambia al copiar la fórmula.", 2]
+];
+
 const PREGUNTAS = [
   ...PREGUNTAS_RAW.map(([id, m, q, o, a, e]) => ({ id, m, q, o, a, e, nv: 1 })),
   ...PREGUNTAS_AVANZADAS_RAW.map(([id, m, q, o, a, e, nv]) => ({ id, m, q, o, a, e, nv })),
   ...PREGUNTAS_TANDAS_RAW.map(([id, m, q, o, a, e, nv]) => ({ id, m, q, o, a, e, nv })),
   ...PREGUNTAS_EQUILIBRIO_RAW.map(([id, m, q, o, a, e, nv]) => ({ id, m, q, o, a, e, nv })),
   ...PREGUNTAS_AVANZADAS2_RAW.map(([id, m, q, o, a, e, nv]) => ({ id, m, q, o, a, e, nv })),
-  ...PREGUNTAS_AVANZADAS3_RAW.map(([id, m, q, o, a, e, nv]) => ({ id, m, q, o, a, e, nv }))
+  ...PREGUNTAS_AVANZADAS3_RAW.map(([id, m, q, o, a, e, nv]) => ({ id, m, q, o, a, e, nv })),
+  ...PREGUNTAS_TEMAS_RAW.map(([id, m, q, o, a, e, nv]) => ({ id, m, q, o, a, e, nv }))
 ];
 
 /* ============================================================
@@ -2682,7 +3055,21 @@ const TARJETAS_RAW = [
   ["k-of04","ofimatica","¿Qué es el CCO en el correo?","Copia oculta: el resto de destinatarios no ve a quien la recibe",""]
 ];
 
-const TARJETAS = TARJETAS_RAW.map(([id, m, f, r, tr]) => ({ id, m, f, r, tr }));
+const TARJETAS_TEMAS_RAW = [
+  ["k-t14a", "retrib", "¿Qué trienios cobra el personal estatutario temporal según el art. 44 Ley 55/2003?", "Ninguno: cobra todo salvo los trienios (texto literal)", "Los tribunales los reconocen, pero en el test vale la letra de la ley."],
+  ["k-t14b", "retrib", "Contenido de cada paga extraordinaria (art. 42.1 c)", "Una mensualidad de sueldo y trienios + 1/14 del complemento de destino anual", "Dos al año: junio y diciembre."],
+  ["k-t34a", "gasto", "Fases del gasto en orden", "A (autorización) → D (disposición) → O (reconocimiento) → P (ordenación del pago) → pago", "ADOP. RC antes de A."],
+  ["k-t34b", "gasto", "Anticipo de caja fija vs pagos a justificar", "ACF: provisión permanente no presupuestaria, gastos repetitivos · Pagos a justificar: fondos sin justificantes previos", ""],
+  ["k-t36a", "almacen", "Clasificación ABC", "A: pocos artículos, mucho valor (control estricto) · C: muchos, poco valor", ""],
+  ["k-t36b", "almacen", "Tipos de inventario", "Permanente · Periódico · Rotativo o cíclico · Extraordinario", ""],
+  ["k-t37a", "servgen", "Limpieza, desinfección y esterilización", "Elimina suciedad · elimina la mayoría de microorganismos · elimina todos, incluidas esporas", ""],
+  ["k-t38a", "residuos", "Clases III y VI del Decreto 83/1999", "III: biosanitarios especiales · VI: citotóxicos", "Envases rígidos y sin compactar."],
+  ["k-t39a", "mant", "Reglamentos técnicos: baja tensión, RITE, equipos a presión, legionela", "RD 842/2002 · RD 1027/2007 · RD 809/2021 · RD 487/2022", ""],
+  ["k-t39b", "mant", "MTBF y MTTR", "Tiempo medio entre fallos · Tiempo medio de reparación", ""],
+  ["k-t40a", "ofimatica", "POP3 frente a IMAP", "POP3 descarga (y suele borrar del servidor) · IMAP sincroniza y deja copia en el servidor", "SMTP envía."],
+  ["k-t40b", "ofimatica", "Switch frente a router", "Switch: equipos de la misma red · Router: redes distintas", ""]
+];
+const TARJETAS = [...TARJETAS_RAW, ...TARJETAS_TEMAS_RAW].map(([id, m, f, r, tr]) => ({ id, m, f, r, tr }));
 
 /* ============================================================
    TABLAS DE REPASO (plazos y cifras agrupados)
@@ -2982,8 +3369,14 @@ const TABLAS = [
   function ir(hash) { if (location.hash === hash) render(); else location.hash = hash; }
   window.addEventListener("hashchange", render);
 
+  // Memoria de posición: al volver atrás (o al pulsar Temario desde un tema) se recupera el punto exacto del listado.
+  const POS = {};
+  let hashPrev = null, vistaPrev = null;
   function render() {
     const h = location.hash.replace(/^#/, "") || "inicio";
+    let viaHistorial = false;
+    try { viaHistorial = !!(history.state && history.state.nav); if (!viaHistorial) history.replaceState({ nav: 1 }, ""); } catch (e) { /* sin historial: se ignora */ }
+    if (hashPrev !== null) POS[hashPrev] = window.scrollY || 0;
     const cut = h.indexOf("-"); const vista = cut < 0 ? h : h.slice(0, cut); const arg = cut < 0 ? undefined : h.slice(cut + 1);
     const seccion = vista === "tema" ? "temario" : vista === "resultado" || vista === "hacer" ? "test" : vista === "tabla" || vista === "tarjetas" ? "repaso" : vista;
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("activo", a.dataset.v === seccion));
@@ -3004,7 +3397,10 @@ const TABLAS = [
     pintarAviso();
     pintarTestPendiente(vista);
     pintarEstadoGuardado();
-    if (vista !== "hacer") window.scrollTo(0, 0);
+    const restaurar = viaHistorial || h === hashPrev || (vista === "temario" && vistaPrev === "tema");
+    if (vista !== "hacer") window.scrollTo(0, restaurar ? (POS[h] || 0) : 0);
+    hashPrev = h; vistaPrev = vista;
+    const fl = $("#flotante"); if (fl) fl.hidden = vista === "hacer";
   }
 
   // ---------- Aviso de test a medias ----------
@@ -3141,6 +3537,11 @@ const TABLAS = [
     const prev = TEMAS.find((x) => x.n === n - 1), next = TEMAS.find((x) => x.n === n + 1);
     return `
     <nav class="migas"><a href="#temario">Temario</a> › Bloque ${b ? b.id.slice(1) : ""} › Tema ${n}</nav>
+    <nav class="paginar sup-p" aria-label="Tema anterior y siguiente">
+      ${prev ? `<a class="btn sec peq" href="#tema-${prev.n}">← Tema ${prev.n}</a>` : "<span></span>"}
+      <a class="btn sec peq" href="#temario">☰ Temario</a>
+      ${next ? `<a class="btn sec peq" href="#tema-${next.n}">Tema ${next.n} →</a>` : "<span></span>"}
+    </nav>
     <div class="cab tema-cab">
       <div><p class="sup">Tema ${n}</p><h1>${esc(t.t)}</h1></div>
       <div class="tema-acc">
@@ -3643,6 +4044,9 @@ const TABLAS = [
     if (!el) return;
     const act = el.dataset.act;
     switch (act) {
+      case "atras": history.back(); break;
+      case "adelante": history.forward(); break;
+      case "arriba": window.scrollTo({ top: 0, behavior: "smooth" }); break;
       case "rapido": crearTestRapido(); break;
       case "cfg-modo": CFG.modo = el.dataset.v; render(); break;
       case "cfg-nivel": CFG.nivel = el.dataset.v; render(); break;
