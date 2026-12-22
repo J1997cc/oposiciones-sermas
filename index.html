@@ -370,7 +370,7 @@ const VERSION_TEMARIO = {
   etiqueta: "Temario oficial de la convocatoria 2026",
   detalle: "Anexo I (turno libre) de la Resolución de 1 de diciembre de 2026, de la Dirección General de Recursos Humanos y Relaciones Laborales del Servicio Madrileño de Salud, por la que se publican los temarios de las pruebas selectivas de Grupo Administrativo de la Función Administrativa (C1). Publicada el 9 de diciembre de 2026 en la web de la convocatoria de la Comunidad de Madrid (comunidad.madrid/salud/pruebas-selectivas-grupo-administrativo-funcion-administrativa-2026). 40 temas: 5 de parte general y 35 de parte específica. Las referencias a normas se entienden hechas a la normativa vigente el día del examen.",
   actualizado: "2026-12-21",
-  novedad: { id: "2026-12-22-verificado-2", titulo: "Banco ampliado (22/12/2026)", texto: "Temas 3 a 35 ampliados a unas 60 preguntas cada uno. Resúmenes del convenio (tema 16) y de la prevención en el SERMAS (tema 18) ampliados. Resúmenes de los temas 7, 14 y 33 corregidos. Además, de la versión anterior: Contrastado todo el banco: retiradas 9 preguntas erróneas o desfasadas y 4 repetidas, y añadidas 199 nuevas con su artículo (temas 3 a 7, 9, 10, 12, 13, 15, 16, 32, 33 y 35, sobre todo). El simulacro reparte ahora las preguntas entre los 40 temas. Ojo a lo que ha cambiado: el Gobierno impugna una norma autonómica y el TC tiene 5 meses para ratificar o levantar la suspensión (no 3). «Gran invalidez» se llama ahora «gran incapacidad». El personal estatutario temporal puede ser interino o sustituto (corrige el aviso anterior). A las Administraciones ya no se las sanciona con apercibimiento en protección de datos. Aviso: los permisos de duelo y nacimiento del RDL 42/2026 están pendientes de convalidación (votación prevista el 22/12/2026). Tu progreso se conserva." },
+  novedad: { id: "2026-12-22-verificado-3", titulo: "Banco ampliado (22/12/2026)", texto: "Temas 3 a 35 ampliados a unas 60 preguntas cada uno. Resúmenes del convenio (tema 16) y de la prevención en el SERMAS (tema 18) ampliados. Resúmenes de los temas 7, 14 y 33 corregidos. Resúmenes de los temas 13, 15, 17, 19, 20, 32 y 35 completados con todo el epígrafe. Además, de la versión anterior: Contrastado todo el banco: retiradas 9 preguntas erróneas o desfasadas y 4 repetidas, y añadidas 199 nuevas con su artículo (temas 3 a 7, 9, 10, 12, 13, 15, 16, 32, 33 y 35, sobre todo). El simulacro reparte ahora las preguntas entre los 40 temas. Ojo a lo que ha cambiado: el Gobierno impugna una norma autonómica y el TC tiene 5 meses para ratificar o levantar la suspensión (no 3). «Gran invalidez» se llama ahora «gran incapacidad». El personal estatutario temporal puede ser interino o sustituto (corrige el aviso anterior). A las Administraciones ya no se las sanciona con apercibimiento en protección de datos. Aviso: los permisos de duelo y nacimiento del RDL 42/2026 están pendientes de convalidación (votación prevista el 22/12/2026). Tu progreso se conserva." },
   novedadAnterior: { titulo: "Temario oficial 2026 incorporado", texto: "Los 40 temas ya son los oficiales (Resolución de 1 de diciembre de 2026). Sale la Unión Europea; entran la Ley 44/2003 de profesiones sanitarias, la Ley 16/2003 de cohesión y calidad del SNS y la estructura directiva del SERMAS (Decreto 246/2023); la igualdad pasa a la parte general y la LOSCAM se une a la Ley General de Sanidad. Tu progreso se conserva." }
 };
 
@@ -732,25 +732,49 @@ const RESUMENES = {
         "Jubilación forzosa a los **65 años**, con posible prolongación voluntaria hasta los 70."
       ]}
     ],
-    clave: ["Ley 55/2003, de 16 de diciembre", "Temporal: siempre interinidad (RDL 12/2022)", "Renuncia: 15 días de preaviso", "Jubilación forzosa: 65 años"]
+    clave: ["Ley 55/2003, de 16 de diciembre", "Temporal: interino (art. 9) o sustituto (art. 9 bis)", "Renuncia: 15 días de preaviso", "Jubilación forzosa: 65 años"]
   },
 
   em2: {
-    norma: "Ley 55/2003, Estatuto Marco (situaciones, jornada y régimen disciplinario)",
+    norma: "Ley 55/2003, Estatuto Marco (arts. 40, 46-61, 62-68, 72-73 y 76-77), TREBEP (permisos) y Ley 53/1984, de incompatibilidades",
     secciones: [
-      { t: "Situaciones (art. 62)", p: [
-        "Servicio activo, servicios especiales, servicios bajo otro régimen jurídico, excedencia por servicios en el sector público, excedencia voluntaria y suspensión de funciones.",
-        "La **comisión de servicios** no es una situación: es una forma de provisión de plazas."
+      { t: "Situaciones (arts. 62 a 68)", p: [
+        "**Seis situaciones**: servicio activo, servicios especiales, servicios bajo otro régimen jurídico, excedencia por servicios en el sector público, excedencia voluntaria y suspensión de funciones.",
+        "**Servicio activo**: también lo están quienes disfrutan de vacaciones o permisos, están en incapacidad temporal o en **comisión de servicios**, que no es una situación sino una forma de provisión.",
+        "**Servicios especiales**: se conserva la plaza y el tiempo cuenta para antigüedad y carrera (p. ej. formación sanitaria por residencia o puestos directivos).",
+        "**Excedencia voluntaria por interés particular**: exige **5 años** de servicios efectivos inmediatamente anteriores.",
+        "**Suspensión firme**: si pasa de **6 meses** se pierde el puesto. Por sanción disciplinaria, máximo 6 años."
       ]},
-      { t: "Jornada y descansos", p: [
-        "Tiempo de trabajo efectivo: **máximo 48 horas semanales** de promedio en cómputo **semestral**.",
-        "Descanso entre jornadas: **12 horas ininterrumpidas** como mínimo."
+      { t: "Carrera profesional (art. 40)", p: [
+        "Es el derecho a **progresar de forma individualizada**, como reconocimiento a los conocimientos, la experiencia y el cumplimiento de objetivos.",
+        "La establecen las **comunidades autónomas**, previa negociación en las mesas. La Comisión de Recursos Humanos del SNS fija los criterios para que los grados se reconozcan entre servicios de salud."
       ]},
-      { t: "Régimen disciplinario", p: [
-        "Faltas muy graves, graves y leves. La **separación del servicio** solo se impone por faltas **muy graves**."
+      { t: "Jornada y descansos (arts. 47 a 52 y 60)", p: [
+        "Jornada ordinaria más complementaria (guardias): **máximo 48 horas semanales** de promedio en cómputo **semestral**.",
+        "**Jornada especial**: se puede superar ese límite con consentimiento individual y por escrito, hasta **150 horas al año**.",
+        "La jornada ordinaria no pasa de **12 horas ininterrumpidas**. Descanso entre jornadas: **12 horas**. Descanso semanal: **24 horas** de media, que se suman a las 12 diarias.",
+        "Tiempo parcial: como máximo el **75 %** de la jornada ordinaria en cómputo anual."
+      ]},
+      { t: "Vacaciones, permisos y licencias (arts. 53 y 61)", p: [
+        "**Vacaciones**: no menos de **30 días naturales** al año. Solo se pagan si termina la prestación de servicios.",
+        "Se aplica el régimen de permisos de los **funcionarios públicos** (TREBEP) y el de cada comunidad autónoma.",
+        "Permisos del TREBEP (art. 48): **15 días** por matrimonio o pareja de hecho, **6 días** por asuntos particulares y 1 día por traslado de domicilio sin cambio de residencia.",
+        "**Nacimiento** (art. 49): **20 semanas** por progenitor, 34 si es monoparental. Cambio reciente: **RDL 42/2026**, pendiente de convalidar (votación prevista el 22/12/2026). Si no se convalida, vuelve a **19 y 32 semanas**. La semana nueva se puede pedir desde el **1 de marzo de 2027**."
+      ]},
+      { t: "Régimen disciplinario (arts. 72 y 73)", p: [
+        "**Prescripción de faltas y sanciones**: muy graves, **4 años**; graves, **2 años**; leves, **6 meses**.",
+        "**Separación del servicio** y traslado forzoso **con** cambio de localidad: solo por faltas muy graves.",
+        "**Suspensión de funciones**: de 2 a 6 años por falta muy grave; hasta 2 años por falta grave.",
+        "Traslado forzoso **sin** cambio de localidad: por falta grave. **Apercibimiento**, siempre escrito: por falta leve.",
+        "Es falta muy grave faltar **más de 5 días seguidos** o acumular **7 faltas en 2 meses** sin justificar."
+      ]},
+      { t: "Incompatibilidades (arts. 76 y 77 y Ley 53/1984)", p: [
+        "Se aplica el régimen general de los funcionarios, con algunas reglas propias.",
+        "Regla general: **no se puede tener un segundo puesto en el sector público**, salvo los casos que prevé la ley (sobre todo docencia y sanidad) y con **autorización previa y expresa**.",
+        "El puesto público es incompatible con cobrar la pensión de **jubilación**, que queda en suspenso. Excepciones: personal emérito y jubilación parcial."
       ]}
     ],
-    clave: ["Jornada: 48 h/semana (promedio semestral)", "Descanso diario: 12 h", "Separación del servicio: solo faltas muy graves"]
+    clave: ["48 h/semana, promedio semestral · Descanso diario: 12 h", "Jornada especial: 150 h/año, con consentimiento", "Prescripción: 4 años / 2 años / 6 meses", "Separación del servicio: solo faltas muy graves", "Vacaciones: mínimo 30 días naturales", "Excedencia por interés particular: 5 años de servicios"]
   },
 
   retrib: {
@@ -822,23 +846,83 @@ const RESUMENES = {
   contrato: {
     norma: "Real Decreto Legislativo 2/2015, de 23 de octubre (Estatuto de los Trabajadores)",
     secciones: [
-      { t: "Puntos clave", p: [
-        "Periodo de prueba: máximo **6 meses** para técnicos titulados y **2 meses** para los demás trabajadores (en empresas de menos de 25 trabajadores, 3 meses).",
-        "Descanso mínimo entre jornadas: **12 horas**.",
+      { t: "Concepto y naturaleza (art. 1)", p: [
+        "Trabajo **voluntario, retribuido, por cuenta ajena** y dentro del ámbito de organización y dirección de otra persona (dependencia).",
+        "**Excluidos**: funcionarios y personal estatutario, prestaciones obligatorias, meros consejeros de sociedades, trabajos de amistad o buena vecindad y trabajos familiares, salvo que se demuestre que son asalariados."
+      ]},
+      { t: "Forma (art. 8)", p: [
+        "Por **escrito o de palabra**. Deben ir por escrito, entre otros, los formativos, a tiempo parcial, fijos-discontinuos, de relevo y los temporales de más de **4 semanas**.",
+        "Si falta la forma escrita exigida, se presume **indefinido y a jornada completa**, salvo prueba en contrario.",
+        "La empresa comunica el contrato a la oficina de empleo en **10 días**."
+      ]},
+      { t: "Contenido (arts. 14, 34 y 38)", p: [
+        "**Periodo de prueba**, siempre escrito: máximo **6 meses** para técnicos titulados y **2 meses** para los demás (3 meses en empresas de menos de 25 personas). En contratos temporales de 6 meses o más, máximo **1 mes**.",
+        "Jornada máxima ordinaria: **40 horas semanales** de promedio anual. Descanso entre jornadas: **12 horas**.",
         "Vacaciones: **no menos de 30 días naturales** al año."
+      ]},
+      { t: "Modalidades y duración (arts. 11, 12, 15 y 16)", p: [
+        "El contrato se presume **indefinido**. El temporal solo cabe por **circunstancias de la producción** o por **sustitución**. El contrato por obra o servicio ya no existe.",
+        "**Circunstancias de la producción**: máximo **6 meses**, ampliable a **1 año** por convenio sectorial. Para situaciones ocasionales previsibles, 90 días al año por empresa.",
+        "**Encadenamiento**: más de **18 meses en 24** con dos o más contratos por circunstancias de la producción convierte a la persona en fija.",
+        "**Formativos**: en alternancia, de **3 meses a 2 años**; para la práctica profesional, de **6 meses a 1 año**.",
+        "**Fijo-discontinuo**: trabajos estacionales o intermitentes. Es indefinido. **Tiempo parcial**: indefinido o temporal, siempre por escrito."
+      ]},
+      { t: "Modificación (arts. 40 y 41)", p: [
+        "**Traslado** con cambio de residencia: aviso de **30 días**. Quien no lo acepta puede extinguir el contrato con **20 días por año**, máximo 12 mensualidades.",
+        "**Modificación sustancial individual** (jornada, horario, turnos, salario…): aviso de **15 días**. Si perjudica, se puede rescindir con **20 días por año**, máximo 9 meses."
+      ]},
+      { t: "Suspensión (arts. 45, 46 y 48)", p: [
+        "Se deja de trabajar y de pagar, pero el contrato sigue vivo. Causas: incapacidad temporal, nacimiento, riesgo en el embarazo, huelga, fuerza mayor temporal, sanción disciplinaria, excedencia forzosa, etc.",
+        "**Excedencia voluntaria**: 1 año de antigüedad; dura de **4 meses a 5 años**. **Forzosa** (cargo público): conserva el puesto y la antigüedad."
+      ]},
+      { t: "Extinción (arts. 49 a 56)", p: [
+        "Causas: mutuo acuerdo, fin del tiempo convenido, dimisión, muerte, jubilación, fuerza mayor, despido, causas objetivas, etc.",
+        "**Fin de contrato temporal**: 12 días por año, salvo en los formativos y los de sustitución.",
+        "**Causas objetivas**: preaviso de **15 días** y **20 días por año**, máximo 12 mensualidades.",
+        "**Despido disciplinario**: por incumplimiento **grave y culpable**. Se califica como procedente, improcedente o nulo.",
+        "**Improcedente**: la empresa elige en **5 días** entre readmitir o pagar **33 días por año**, máximo 24 mensualidades. Si no elige, se entiende readmisión. Si es representante de los trabajadores, elige él.",
+        "Plazo para reclamar contra el despido: **20 días hábiles**, de caducidad."
       ]}
     ],
-    clave: ["ET: RDL 2/2015", "Prueba: 6 meses titulados / 2 meses resto", "Vacaciones: 30 días naturales"]
+    clave: ["Prueba: 6 meses titulados / 2 meses resto", "Producción: 6 meses (1 año por convenio sectorial)", "Más de 18 meses en 24: fijo", "Objetivo: 20 días/año, máx. 12 meses", "Improcedente: 33 días/año, máx. 24 meses", "Reclamar el despido: 20 días hábiles"]
   },
 
   ley9_87: {
-    norma: "TREBEP (arts. 39 y ss.). La Ley 9/1987 está derogada, salvo su art. 7",
+    norma: "TREBEP (arts. 31 a 46), LO 11/1985, de Libertad Sindical, y Ley 55/2003 (arts. 78 a 80). La Ley 9/1987 está derogada, salvo su art. 7",
     secciones: [
-      { t: "Representación unitaria de los funcionarios", p: [
-        "**Delegados de Personal** en las unidades más pequeñas y **Juntas de Personal** en las unidades electorales con un censo mínimo de **50 funcionarios**."
+      { t: "Órganos de representación (arts. 39 a 42)", p: [
+        "**Delegados de Personal**: unidades de **6 a 49** funcionarios. Hasta 30, un delegado; de 31 a 49, tres.",
+        "**Juntas de Personal**: unidades con **50 o más** funcionarios.",
+        "**Tamaño de la Junta**: 50-100, 5 · 101-250, 9 · 251-500, 13 · 501-750, 17 · 751-1.000, 21 · después, 2 más por cada 1.000 o fracción, con un máximo de **75**.",
+        "**Mandato**: **4 años**, con reelección posible.",
+        "**Funciones**: recibir información, emitir informes, conocer las sanciones por faltas **muy graves**, ser oídos sobre jornada y horarios y vigilar el cumplimiento de las normas.",
+        "**Crédito horario mensual**: hasta 100 funcionarios, 15 h · 101-250, 20 · 251-500, 30 · 501-750, 35 · desde 751, 40."
+      ]},
+      { t: "Procedimiento electoral (arts. 43 y 44)", p: [
+        "**Promueven**: sindicatos más representativos, los que tengan al menos el **10 %** de representantes y los funcionarios de la unidad por acuerdo mayoritario.",
+        "Sufragio **personal, directo, libre y secreto**. Votan y son elegibles los funcionarios en servicio activo.",
+        "**Juntas**: listas cerradas y sistema proporcional corregido. **Delegados**: listas abiertas y sistema mayoritario.",
+        "Un grupo de electores puede presentar candidatura si suma al menos el **triple** de los miembros a elegir.",
+        "Las impugnaciones van por **procedimiento arbitral**."
+      ]},
+      { t: "Derecho de reunión (art. 46)", p: [
+        "**Convocan**: sindicatos, Delegados y Juntas de Personal, comités de empresa y los empleados públicos que sean al menos el **40 %** del colectivo.",
+        "En el centro de trabajo, **fuera de las horas de trabajo**, salvo acuerdo. Responden los convocantes."
+      ]},
+      { t: "Negociación, pactos y acuerdos (arts. 33 a 38)", p: [
+        "Principios: legalidad, cobertura presupuestaria, obligatoriedad, buena fe, publicidad y transparencia.",
+        "**Mesas**: Mesa General en cada Administración y Mesas Sectoriales. Están los sindicatos más representativos y los que tengan el **10 %** de representantes. Cada servicio de salud tiene su **mesa sectorial** (Ley 55/2003, art. 79).",
+        "**Pacto**: sobre materias del órgano que lo firma; **se aplica directamente**.",
+        "**Acuerdo**: sobre materias del órgano de gobierno; necesita su **aprobación expresa y formal**.",
+        "**No es obligatorio negociar**: potestades de organización, condiciones del personal directivo, poderes de dirección y sistemas concretos de acceso y promoción."
+      ]},
+      { t: "Participación, secciones y delegados sindicales", p: [
+        "**Participación institucional**: los sindicatos intervienen en órganos de control y seguimiento (TREBEP, art. 31.4).",
+        "**Secciones sindicales**: las constituyen los afiliados según los estatutos del sindicato. Las de sindicatos más representativos o con representación tienen tablón y, con más de **250 trabajadores**, local (LO 11/1985, art. 8).",
+        "**Delegados sindicales** (art. 10): de 250 a 750 trabajadores, 1 · de 751 a 2.000, 2 · de 2.001 a 5.000, 3 · desde 5.001, 4, si el sindicato obtuvo el 10 % de los votos; si no llega, uno."
       ]}
     ],
-    clave: ["Junta de Personal: desde 50 funcionarios"]
+    clave: ["Delegados: 6-49 · Junta: desde 50", "Mandato: 4 años", "Junta: lista cerrada · Delegados: lista abierta", "Reunión: 40 % del colectivo", "Pacto: directo · Acuerdo: requiere aprobación", "Junta: máximo 75 miembros"]
   },
 
   prl: {
@@ -868,28 +952,78 @@ const RESUMENES = {
   ss1: {
     norma: "Real Decreto Legislativo 8/2015, de 30 de octubre (Ley General de la Seguridad Social)",
     secciones: [
-      { t: "Ideas básicas", p: [
+      { t: "Régimen General (arts. 7 y 136)", p: [
         "El sistema tiene una modalidad **contributiva** y otra **no contributiva**.",
-        "El Régimen General comprende a los trabajadores por cuenta ajena; la afiliación es obligatoria y única para toda la vida."
+        "El Régimen General incluye de forma **obligatoria** a los trabajadores por cuenta ajena y asimilados, salvo que les corresponda un régimen especial."
+      ]},
+      { t: "Afiliación, altas y bajas (arts. 15, 16, 138 y 139)", p: [
+        "**Afiliación**: obligatoria y **única para toda la vida** y para todo el sistema. Las altas y bajas pueden ser muchas.",
+        "La solicita el **empresario**. Si no cumple, puede pedirla el trabajador o hacerse **de oficio**.",
+        "Antes de empezar la actividad, el empresario debe **inscribirse** en el Régimen General."
+      ]},
+      { t: "Cotización (arts. 141 a 147)", p: [
+        "Cotizan **empresario y trabajador**. Por **accidente de trabajo y enfermedad profesional** paga solo el empresario.",
+        "El empresario es el **responsable**: descuenta la parte del trabajador al pagarle e ingresa el total. Si no la descuenta en ese momento, ya no puede hacerlo.",
+        "La obligación nace con el **inicio del trabajo**, también en periodo de prueba. Sigue durante la incapacidad temporal y se **suspende** en huelga y cierre patronal.",
+        "**Base de cotización**: la remuneración total mensual. Las pagas que no son mensuales se prorratean en 12 meses."
+      ]},
+      { t: "Contingencias protegidas (arts. 156 a 158)", p: [
+        "**Accidente de trabajo**: lesión con ocasión o por consecuencia del trabajo por cuenta ajena. Incluye el accidente **in itinere** (al ir o volver).",
+        "**Enfermedad profesional**: la causada por el trabajo y recogida en el **cuadro** oficial.",
+        "**Accidente no laboral** y **enfermedad común**: lo que no encaja en lo anterior."
+      ]},
+      { t: "Acción protectora y requisitos (arts. 42 y 165)", p: [
+        "Asistencia sanitaria, recuperación profesional, prestaciones económicas (incapacidad temporal y permanente, nacimiento, riesgo en el embarazo, jubilación, desempleo, viudedad, orfandad…), prestaciones familiares y servicios sociales.",
+        "Requisito general: estar **afiliado y en alta** o en situación asimilada.",
+        "**Sin cotización previa** si la causa es un accidente, sea o no de trabajo, o una enfermedad profesional."
+      ]},
+      { t: "Incompatibilidades (art. 163)", p: [
+        "Las pensiones del Régimen General son **incompatibles entre sí**, salvo que se disponga lo contrario. Se paga la de **mayor cuantía**, pero el interesado puede optar por la otra."
       ]}
     ],
-    clave: ["LGSS: RDL 8/2015"]
+    clave: ["LGSS: RDL 8/2015", "Afiliación: única para toda la vida", "Accidente de trabajo: cotiza solo el empresario", "Huelga: se suspende la cotización", "Accidente: sin cotización previa", "Pensiones: incompatibles entre sí"]
   },
 
   ss2: {
-    norma: "LGSS: incapacidad temporal e incapacidad permanente",
+    norma: "Real Decreto Legislativo 8/2015 (LGSS), arts. 169-189, 193-197 y 204-213",
     secciones: [
-      { t: "Incapacidad temporal (IT)", p: [
-        "Duración máxima: **365 días**, prorrogables por otros **180 días**.",
-        "Enfermedad común o accidente no laboral: con carácter general, el subsidio se cobra **desde el 4.º día** de baja (60% del 4.º al 20.º; 75% desde el 21.º).",
-        "Desde el 1 de diciembre de 2026 (RDL 31/2026) hay **situaciones especiales** de IT por contingencias comunes que se cobran desde el día siguiente al de la baja.",
-        "Accidente de trabajo o enfermedad profesional: desde el **día siguiente** al de la baja (75%)."
+      { t: "Nacimiento y cuidado de menor (arts. 177 a 182)", p: [
+        "Protege el nacimiento, la adopción, la guarda con fines de adopción y el acogimiento.",
+        "**Duración**: **20 semanas** por progenitor y **34** si es monoparental. Las **6 primeras** son obligatorias, seguidas y a jornada completa. Cambio reciente: **RDL 42/2026**, pendiente de convalidar (votación prevista el 22/12/2026). Si no se convalida, vuelve a **19 y 32 semanas**. La semana nueva se puede pedir desde el **1 de marzo de 2027**.",
+        "**Cuantía**: **100 %** de la base reguladora.",
+        "**Cotización**: menos de 21 años, ninguna; de 21 a 25, **90 días** en 7 años (o 180 en toda la vida); desde 26, **180 días** en 7 años (o 360 en toda la vida).",
+        "Si solo falta la cotización, hay un subsidio **no contributivo** del 100 % del IPREM durante el descanso obligatorio."
       ]},
-      { t: "Incapacidad permanente", p: [
-        "Grados: **parcial, total, absoluta y gran incapacidad** (se llamaba «gran invalidez» hasta el 1/5/2025, Ley 2/2025)."
+      { t: "Cuidado del lactante (arts. 183 a 185)", p: [
+        "Reducción de jornada de **media hora** que hacen **los dos** progenitores, de los **9 a los 12 meses** del menor.",
+        "**100 %** de la base reguladora, en proporción a la reducción. Solo la cobra **uno** de los dos. No se aplica a los funcionarios, que tienen su propia regla."
+      ]},
+      { t: "Riesgo durante el embarazo y la lactancia natural (arts. 186 a 189)", p: [
+        "Contrato suspendido porque el puesto es un riesgo y **no es posible cambiar** a otro compatible.",
+        "Es contingencia **profesional**: **100 %** de la base reguladora y sin cotización previa.",
+        "La de lactancia termina, como máximo, cuando el hijo cumple **9 meses**."
+      ]},
+      { t: "Incapacidad temporal (arts. 169 a 174)", p: [
+        "Duración máxima: **365 días**, prorrogables por otros **180** (545 en total).",
+        "Enfermedad común: exige **180 días** cotizados en los **5 años** anteriores. Accidente o enfermedad profesional: ninguno.",
+        "Enfermedad común o accidente no laboral: se cobra **desde el 4.º día** (60 % del 4.º al 20.º; 75 % desde el 21.º). Del 4.º al 15.º lo paga el empresario.",
+        "Accidente de trabajo o enfermedad profesional: desde el **día siguiente** al de la baja (75 %).",
+        "**Situaciones especiales** (RDL 31/2026, desde el 1/12/2026): menstruación incapacitante, interrupción del embarazo, semana 39 de gestación, donación de órganos o tejidos, trastorno menopáusico y lesiones por violencia de género. Se cobran desde el **día siguiente** al de la baja."
+      ]},
+      { t: "Incapacidad permanente (arts. 193 a 196)", p: [
+        "**Parcial**: cantidad a tanto alzado. **Total**: pensión vitalicia (para la profesión habitual).",
+        "**Absoluta**: pensión vitalicia (para todo trabajo). **Gran incapacidad**: pensión más un complemento para pagar a quien cuida. Se llamaba «gran invalidez» hasta el 1/5/2025 (Ley 2/2025).",
+        "Si viene de accidente o enfermedad profesional, no exige cotización previa."
+      ]},
+      { t: "Jubilación (arts. 204 a 213)", p: [
+        "**Edad**: 67 años, o 65 con 38 años y 6 meses cotizados. **En 2026** (transitoria 7.ª): **66 años y 10 meses**, o 65 con **38 años y 3 meses**.",
+        "**Cotización mínima**: **15 años**, de los que al menos **2** deben estar en los 15 anteriores.",
+        "**Cuantía**: 50 % de la base reguladora por los primeros 15 años; sube por cada mes de más, hasta el 100 %. Por cada año de demora, un 4 % adicional.",
+        "**Anticipada**: hasta **4 años** antes si el cese no es voluntario (33 años cotizados) y hasta **2 años** antes si es voluntaria (35 años cotizados).",
+        "Es incompatible con un puesto en el sector público, con excepciones como el personal emérito."
       ]}
     ],
-    clave: ["IT: 365 + 180 días", "Enfermedad común: desde el 4.º día", "Accidente de trabajo: desde el día siguiente"]
+    clave: ["Nacimiento: 20 semanas, 6 obligatorias (19 si decae el RDL 42/2026)", "Lactante: 9 a 12 meses · Riesgo: 100 %", "IT: 365 + 180 días · desde el 4.º día", "Accidente de trabajo: desde el día siguiente", "Jubilación 2026: 66 años y 10 meses, o 65 con 38 y 3 meses", "Jubilación: mínimo 15 años cotizados"]
   },
 
   transp: {
@@ -1080,15 +1214,38 @@ const RESUMENES = {
   },
 
   presup1: {
-    norma: "Ley 5/2025, de 23 de diciembre, de Hacienda de la Comunidad de Madrid",
+    norma: "Ley 5/2025, de 23 de diciembre, de Hacienda de la Comunidad de Madrid (arts. 50 a 72, 92 y 104)",
     secciones: [
       { t: "Idea principal", p: [
-        "Regula la Hacienda de la Comunidad de Madrid, sus presupuestos generales, la gestión del gasto y el control interno.",
-        "Está en vigor desde el **1 de enero de 2026** y **derogó la Ley 9/1990**, de 8 de noviembre, que fue la ley de Hacienda madrileña durante 35 años (era la que citaba el temario de 2021).",
-        "El SERMAS es un ente de derecho público de régimen especial de los previstos en esta ley."
+        "Regula la Hacienda de la Comunidad de Madrid, sus presupuestos, la gestión del gasto y el control interno.",
+        "En vigor desde el **1 de enero de 2026**. **Derogó la Ley 9/1990**, de 8 de noviembre.",
+        "El SERMAS es un **ente de Derecho público de régimen especial** de los previstos en esta ley.",
+        "**Principios** (art. 50): estabilidad presupuestaria, sostenibilidad financiera, plurianualidad, transparencia, eficiencia, responsabilidad y lealtad institucional."
+      ]},
+      { t: "Contenido de los presupuestos (arts. 53 y 55 a 57)", p: [
+        "Son la **expresión cifrada, conjunta y sistemática** de las obligaciones que, **como máximo**, se pueden reconocer y de los derechos que se **prevén** reconocer.",
+        "Integran, entre otros, los de la Asamblea, la Cámara de Cuentas, la Administración, los organismos autónomos, los entes públicos, las sociedades, los consorcios y las fundaciones. **No** incluyen los de las **universidades públicas**.",
+        "El ejercicio coincide con el **año natural**.",
+        "**Fondo de contingencia**: para necesidades no discrecionales y no previstas; al menos el **0,5 %** del presupuesto no financiero."
+      ]},
+      { t: "Estructura (arts. 58 a 63)", p: [
+        "La determina la **Consejería de Hacienda**.",
+        "**Gastos**: clasificación **orgánica** (quién gasta: secciones), **funcional** (para qué: programas) y **económica** (en qué: capítulos).",
+        "**Ingresos**: clasificación **orgánica y económica**.",
+        "La económica separa operaciones corrientes, de capital y financieras; en gastos se añade el fondo de contingencia."
+      ]},
+      { t: "Elaboración y aprobación (arts. 69 a 72)", p: [
+        "Una **orden** de la Consejería de Hacienda fija el procedimiento. Esa Consejería elabora el **anteproyecto** y el **Consejo de Gobierno** lo aprueba.",
+        "El proyecto se remite a la **Asamblea antes del 1 de noviembre**, para su examen, enmienda y aprobación.",
+        "**Prórroga automática**: si la ley no está aprobada el primer día del ejercicio, siguen los del año anterior. No se prorrogan los créditos de programas que terminan ese año."
+      ]},
+      { t: "Ejecución y liquidación (arts. 92 y 104)", p: [
+        "**Fases del gasto**: autorización, disposición, reconocimiento de la obligación y propuesta de pago (tema 34).",
+        "El presupuesto se liquida el **31 de diciembre**. Lo que queda pendiente de cobro o de pago pasa a la **Tesorería Central**.",
+        "La **Cuenta General** se somete a la aprobación de la **Asamblea** (art. 162)."
       ]}
     ],
-    clave: ["Ley 5/2025, de 23 de diciembre", "En vigor: 1/1/2026", "Derogó la Ley 9/1990"]
+    clave: ["En vigor: 1/1/2026 · Derogó la Ley 9/1990", "Gastos: orgánica, funcional y económica", "Ingresos: orgánica y económica", "A la Asamblea: antes del 1 de noviembre", "Fondo de contingencia: mínimo 0,5 %", "Liquidación: 31 de diciembre"]
   },
 
   gasto: {
@@ -1150,15 +1307,40 @@ const RESUMENES = {
   },
 
   control: {
-    norma: "Decreto 62/2026, de 22 de julio (control interno de la Comunidad de Madrid)",
+    norma: "Decreto 62/2026, de 22 de julio, y Ley 5/2025, de Hacienda de la Comunidad de Madrid (arts. 110 a 138)",
     secciones: [
       { t: "Idea principal", p: [
-        "El control interno de la gestión económico-financiera lo ejerce la **Intervención General de la Comunidad de Madrid**, órgano superior de control interno.",
-        "Modalidades: **función interventora** (control previo de los actos con contenido económico), **control financiero** (control financiero permanente, que se ejerce **de forma continua**; auditoría pública, que se realiza **con posterioridad**; supervisión continua, y control de subvenciones) y **control contable**.",
-        "El Decreto 62/2026 derogó el **Decreto 45/1997**, de 20 de marzo, que es el que citaba el temario de 2021. El control externo corresponde a la Cámara de Cuentas."
+        "Lo ejerce la **Intervención General de la Comunidad de Madrid**, órgano superior de control interno, con **plena autonomía** respecto de quien controla.",
+        "Tres modalidades: **función interventora, control financiero y control contable**.",
+        "El Decreto 62/2026 derogó el **Decreto 45/1997**, de 20 de marzo. El control **externo** corresponde a la Cámara de Cuentas."
+      ]},
+      { t: "Función interventora (arts. 115 a 122)", p: [
+        "Controla los actos con contenido económico **antes de que se aprueben**, para verificar su legalidad.",
+        "**Intervención formal**: examina los documentos del expediente. **Material**: comprueba la aplicación real de los fondos.",
+        "**Comprende**: fiscalización previa de derechos, gastos y compromisos; intervención de la obligación y de la inversión; intervención formal de la ordenación del pago; intervención material del pago; y fiscalización previa de las bases de subvenciones.",
+        "**Sin fiscalización previa** de autorización y disposición: contratos menores, gastos periódicos ya fiscalizados al inicio, gastos de menos de **5.000 €** por caja fija, subvenciones nominativas y contratación de emergencia, entre otros."
+      ]},
+      { t: "Reparos y discrepancias (arts. 123 y 124)", p: [
+        "**Reparo**: desacuerdo de la Intervención, por escrito y con los preceptos legales. **Suspende** la tramitación hasta que se resuelve.",
+        "Si el gestor no acepta el reparo de una intervención delegada, decide la **Intervención General**. Si sigue el desacuerdo, el **Consejo de Gobierno**.",
+        "Las **observaciones complementarias** no suspenden nunca."
+      ]},
+      { t: "Control financiero permanente (arts. 126 a 132)", p: [
+        "Verifica **de forma continua** la situación económico-financiera, el cumplimiento de las normas y la buena gestión.",
+        "**Ámbito**: la Administración de la Comunidad, sus organismos autónomos y los entes de Derecho público de régimen especial, como el SERMAS.",
+        "**Contenido**: lo que no cubre la función interventora, seguimiento del presupuesto y de los objetivos, análisis de procedimientos y comprobación de datos contables.",
+        "Se organiza en un **plan anual de control financiero**."
+      ]},
+      { t: "Auditoría pública (arts. 133 a 137)", p: [
+        "Verificación **posterior y sistemática**. **Ámbito**: todo el sector público autonómico, salvo la Cámara de Cuentas y las universidades públicas.",
+        "**Regularidad contable**: si las cuentas dan la imagen fiel. **Cumplimiento**: si la gestión se ajusta a la ley. **Operativa**: programas, sistemas y procedimientos, y economía, eficacia y eficiencia."
+      ]},
+      { t: "Informes (arts. 128 y 129)", p: [
+        "El control financiero se documenta en **informes**; la Intervención General fija su periodicidad, contenido y destinatarios.",
+        "Los más relevantes puede elevarlos al **Consejo de Gobierno**, a través de la Consejería de Hacienda."
       ]}
     ],
-    clave: ["Órgano: Intervención General", "Función interventora: control previo", "Decreto 62/2026 (sustituye al 45/1997)"]
+    clave: ["Órgano: Intervención General", "Función interventora: previa · Permanente: continuo · Auditoría: posterior", "El reparo suspende; las observaciones, no", "Discrepancia final: Consejo de Gobierno", "Auditoría: regularidad, cumplimiento y operativa", "Decreto 62/2026 (sustituye al 45/1997)"]
   },
 
   almacen: {
