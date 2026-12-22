@@ -1519,7 +1519,7 @@ const RESUMENES = {
           "**Compra y recepción**: control de temperatura, etiquetado y trazabilidad de lotes. **Almacenamiento**: en seco, refrigerado o congelado.",
           "**Elaboración**: cocina central con **línea caliente** (mantener a **63 °C** o más) o **línea fría** (abatimiento rápido de temperatura y regeneración antes de servir). Refrigeradas: 4 °C, u 8 °C si duran menos de 24 horas; congeladas: –18 °C (RD 1086/2020, art. 30).",
           "**Emplatado y distribución**: bandejas personalizadas por paciente en carros isotermos. Después, retirada y lavado de vajilla y carros.",
-          "Todo el proceso se controla con un sistema **APPCC** (Análisis de Peligros y Puntos de Control Crítico), que exige el **Reglamento (CE) 852/2004**."
+          "Todo el proceso se controla con un sistema **APPCC** (Análisis de Peligros y Puntos de Control Crítico), que exige el **Reglamento (CE) 852/2004, art. 5**. Son **siete principios**: detectar peligros, identificar los puntos críticos, fijar límites, vigilar, corregir, verificar y documentar."
         ]
       },
       {
@@ -1551,7 +1551,7 @@ const RESUMENES = {
       "Ropa sucia: no se agita ni se sacude; circuito separado de la limpia",
       "Limpieza en húmedo, de limpio a sucio y de arriba abajo",
       "Limpieza < desinfección < esterilización",
-      "APPCC: Reglamento (CE) 852/2004",
+      "APPCC: Reglamento (CE) 852/2004, art. 5 (siete principios)",
       "Legionela: RD 487/2022"
     ]
   }
@@ -3883,7 +3883,7 @@ const PREGUNTAS_BOE_RAW = [
   ["m6-servgen-05", "servgen", "Las «comidas testigo» que guarda la cocina de un hospital sirven para:", ["Enseñar el menú del día a los pacientes ingresados", "Calcular el coste medio de cada una de las raciones", "Dar de cenar al personal del turno de noche", "Hacer estudios epidemiológicos si hay una intoxicación"], 3, "Art. 30.8 del RD 1086/2020 (redacción del RD 1021/2022): los hospitales están obligados a disponer de ellas.", 2],
   ["m6-servgen-06", "servgen", "¿Cuánto tiempo mínimo deben conservarse las comidas testigo?", ["7 días", "24 horas", "3 días", "30 días"], 0, "Art. 30.10 del RD 1086/2020 (redacción del RD 1021/2022): ración individual de al menos 100 g.", 3],
   ["m6-servgen-07", "servgen", "¿Qué se hace con un alimento recalentado que no se consume?", ["Se vuelve a refrigerar", "Se congela para otro día", "Se desecha", "Se recalienta una segunda vez"], 2, "Art. 30.7 del RD 1086/2020, en la redacción del RD 1021/2022.", 1],
-  ["m6-servgen-08", "servgen", "En una cocina hospitalaria, separar los circuitos de alimentos crudos y cocinados evita sobre todo:", ["El exceso de sal en las dietas", "La pérdida de peso de los alimentos", "La contaminación cruzada", "El retraso en el reparto de bandejas"], 2, "Es una medida básica de higiene alimentaria (Reglamento CE 852/2004, anexo II).", 1],
+  ["m6-servgen-08", "servgen", "En una cocina hospitalaria, separar los circuitos de alimentos crudos y cocinados evita sobre todo:", ["El exceso de sal en las dietas", "La pérdida de peso de los alimentos", "La contaminación cruzada", "El retraso en el reparto de bandejas"], 2, "El Reglamento (CE) 852/2004 (anexo II, cap. IX) exige proteger los alimentos contra cualquier foco de contaminación; «contaminación cruzada» es el término técnico habitual.", 1],
   ["m6-servgen-09", "servgen", "La dieta sin restricciones, para pacientes que no necesitan una alimentación especial, es la:", ["Blanda", "Líquida", "Astringente", "Basal"], 3, "Contenido de manual: el código de dietas parte de la dieta basal o normal.", 1],
   ["m6-servgen-10", "servgen", "En la cocina de «línea fría», la comida:", ["Se sirve siempre fría, sin haberse cocinado antes", "Se cocina y se mantiene caliente en carros hasta el reparto", "Se cocina, se enfría rápido y se calienta antes de servir", "Se prepara cruda y se cocina en la habitación"], 2, "El enfriamiento rápido permite separar en el tiempo la elaboración y el consumo sin romper la cadena de frío (manual de cocina del INSALUD, 1990).", 2],
   ["m6-servgen-11", "servgen", "La temperatura del agua en los acumuladores finales de agua caliente sanitaria debe ser, como mínimo, de:", ["35 °C", "40 °C", "60 °C", "50 °C"], 2, "Anexo III del RD 487/2022, sobre legionelosis: temperatura homogénea y mínima de 60 °C.", 2],
@@ -4538,7 +4538,7 @@ const PREGUNTAS_TEMAS_RAW = [
   ["t-al-02", "almacen", "En la clasificación ABC de existencias, los artículos A son:", ["Muchos y de poco valor", "Pocos y de mucho valor, con control estricto", "Los de mayor rotación", "Los caducados"], 1, "A = pocos artículos con mucho valor; C = muchos con poco valor.", 2],
   ["t-al-03", "almacen", "El inventario en el que se cuentan grupos de artículos por turnos a lo largo del año es:", ["Permanente", "Periódico", "Rotativo o cíclico", "Extraordinario"], 2, "Inventario rotativo o cíclico.", 2],
   ["t-al-04", "almacen", "Si el valor realizable neto de una existencia es inferior a su coste, se registra:", ["Una amortización", "Un deterioro de valor", "Una plusvalía", "Un anticipo"], 1, "Norma 11.ª, apartado 3, del Plan General de Contabilidad Pública: se hace una corrección valorativa que se reconoce como gasto.", 2],
-  ["t-sg-01", "servgen", "El sistema de control de la cadena alimentaria hospitalaria que exige el Reglamento (CE) 852/2004 es:", ["ISO 9001", "APPCC", "GMAO", "DDD"], 1, "APPCC: Análisis de Peligros y Puntos de Control Crítico.", 2],
+  ["t-sg-01", "servgen", "El sistema de control de la cadena alimentaria hospitalaria que exige el Reglamento (CE) 852/2004 es:", ["ISO 9001", "APPCC", "GMAO", "DDD"], 1, "APPCC: Análisis de Peligros y Puntos de Control Crítico (Reglamento (CE) 852/2004, art. 5).", 2],
   ["t-sg-02", "servgen", "La esterilización, a diferencia de la desinfección:", ["Elimina solo la suciedad visible", "Elimina todos los microorganismos, incluidas las esporas", "Solo se hace en cocina", "No necesita control"], 1, "Limpieza elimina suciedad; desinfección, la mayoría de microorganismos; esterilización, todos.", 2],
   ["t-sg-03", "servgen", "La limpieza hospitalaria se realiza:", ["Con barrido en seco", "En húmedo, de lo más limpio a lo más sucio y de arriba abajo", "De lo más sucio a lo más limpio", "Solo con agua sin producto"], 1, "Técnica general: siempre en húmedo, de limpio a sucio y de arriba abajo.", 2],
   ["t-sg-04", "servgen", "La ropa sucia hospitalaria:", ["Se sacude en la planta antes de meterla en la bolsa", "Se separa en bolsas identificadas, sin agitarla", "Se mezcla con la limpia en el mismo carro", "Se lava en la propia unidad de hospitalización"], 1, "Agitarla dispersa microorganismos. Las guías del SERGAS y del INGESA piden bolsas identificadas y circuitos separados.", 2],
